@@ -1,51 +1,771 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2f5c49">
-<title>Plano Familiar • 0–18 anos</title>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Plano familiar de desenvolvimento — 0 a 18 anos</title>
 <style>
-:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#e7ede8;color:#1b2b34}
-body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-main{width:min(560px,100%);background:#faf9f5;border:1px solid #d9e0da;border-radius:20px;padding:32px;box-shadow:0 20px 55px rgba(20,40,30,.11)}
-h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0 0 12px;color:#2f5c49}
-p{line-height:1.6;color:#586972}
-.track{height:6px;background:#dce8df;border-radius:99px;overflow:hidden;margin-top:22px}
-.track span{display:block;height:100%;width:45%;background:#a8583b;border-radius:99px;animation:pulse 1.3s ease-in-out infinite alternate}
-@keyframes pulse{to{width:90%}}
-small{color:#586972}
+:root{--ink:#20313b;--muted:#62727a;--paper:#f7f6f1;--sage:#dce8df;--green:#456b59;--sand:#eee3d1;--rust:#b66c50;--line:#dce1dc;--white:#fff;--blue:#e4edf1}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#e9eeea;color:var(--ink)}
+body{overflow:hidden}.shell{height:100%;display:flex;align-items:center;justify-content:center;padding:70px 16px 76px}
+.slide{display:none;width:min(1180px,97vw);height:min(820px,94vh);background:var(--paper);border:1px solid #e2e5df;border-radius:20px;box-shadow:0 18px 55px #1e33251c;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,52px);scrollbar-width:thin;scrollbar-color:#9caf9f #edf0eb}
+.slide.active{display:block}.slide::-webkit-scrollbar{width:9px}.slide::-webkit-scrollbar-thumb{background:#a8b8aa;border-radius:9px}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(2.6rem,6vw,5.3rem);letter-spacing:-.06em;line-height:.98;margin:22px 0 18px;max-width:900px}
+h2{font-size:clamp(1.8rem,3.5vw,3rem);letter-spacing:-.045em;line-height:1.05;margin:10px 0 18px}
+h3{font-size:1.05rem;margin:0 0 7px}p,li{font-size:1rem;line-height:1.52}p{margin:7px 0 12px}.lead{font-size:1.25rem;max-width:820px;color:#485b62}.small{font-size:.84rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.card p{font-size:.94rem;margin:5px 0}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--sage);color:#315443;font-size:.74rem;font-weight:750;margin:2px 4px 5px 0}
+.callout{background:#f1e9dc;border-left:4px solid var(--rust);padding:13px 16px;border-radius:0 11px 11px 0;margin:15px 0}.callout.danger{background:#fff0ed;border:1px solid #e7b7ac;border-left:5px solid #b44435;color:#54251f}
+.blue{background:var(--blue);border-left-color:#64869a}.phase{border-top:4px solid var(--green)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;margin:12px 0;font-size:.91rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.4}
+th{background:#e5ece6;color:#29483a;font-size:.82rem}tr:last-child td{border-bottom:0}
+ul,ol{padding-left:1.25rem;margin:7px 0}li{margin:5px 0}
+details{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin:9px 0}
+summary{font-weight:750;cursor:pointer;color:#345646}details p,details li{font-size:.94rem}
+a{color:#315f50;text-decoration-thickness:1px;text-underline-offset:3px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.milestone{background:white;border-radius:11px;padding:12px;border-top:3px solid var(--green)}.milestone b{display:block;margin-bottom:5px}.milestone span{font-size:.83rem;color:var(--muted);line-height:1.35}
+.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:12px;color:#52645b;font-size:.75rem;display:flex;justify-content:space-between}
+.controls{position:fixed;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center;background:#20313b;color:white;padding:7px 10px;border-radius:30px;box-shadow:0 4px 18px #0002;z-index:10}
+button{border:0;color:white;background:transparent;border-radius:22px;padding:7px 11px;font-size:1rem;cursor:pointer}button:hover{background:#ffffff20}#count{font-size:.78rem;min-width:56px;text-align:center}
+.progress{position:fixed;top:54px;left:0;height:3px;background:var(--rust);width:0;z-index:31;transition:width .2s}
+.pillrow{margin:12px 0}.two-col{columns:2;column-gap:30px}.two-col li{break-inside:avoid}
+.manual-first-aid-title{margin-top:30px;padding-top:18px;border-top:2px solid var(--line)}
+@media(max-width:720px){.topbar{height:90px;min-height:90px;padding:7px 8px;gap:6px;flex-wrap:wrap;align-content:center}.brand{display:none}.search-wrap{order:3;flex:1 1 100%;max-width:none;margin:0}.search-wrap input{font-size:.76rem;padding:0 10px}.top-btn{font-size:.72rem;padding:0 9px}.progress{top:90px}.shell{padding:98px 6px 72px}.slide{width:100%;height:calc(100dvh - 170px);min-height:320px;border-radius:13px;padding:23px 18px}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.two-col{columns:1}table{font-size:.8rem}th,td{padding:8px}}
+/* Navegação integrada */
+.topbar{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(247,246,241,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;z-index:30}
+.brand{font-weight:800;font-size:.88rem;letter-spacing:-.02em;color:var(--green);white-space:nowrap}
+.search-wrap{position:relative;flex:1;max-width:380px;margin-left:auto}
+.search-wrap input{width:100%;height:35px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:.84rem;background:var(--white);color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--green)}
+.search-results{display:none;position:absolute;top:41px;left:0;right:0;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 55px rgba(20,40,30,.16);max-height: min(55vh,420px);overflow-y:auto;z-index:50;padding:6px}
+.search-results.open{display:block}
+.search-item{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:.82rem;line-height:1.4}
+.search-item:hover{background:var(--sage)}
+.search-item b{display:block;color:var(--green);margin-bottom:2px}
+.top-btn{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:.8rem;font-weight:650;cursor:pointer;white-space:nowrap}
+.top-btn:hover{background:var(--sage);border-color:#b8cbbd}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(16,28,22,.38);z-index:40}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(350px,88vw);background:var(--paper);border-right:1px solid var(--line);z-index:45;transform:translateX(-100%);transition:transform .22s ease;display:flex;flex-direction:column;padding:18px}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer-list{overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:4px}
+.toc-btn{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:.84rem}
+.toc-btn:hover{background:var(--sage)}
+.toc-btn.active{background:var(--sage);color:var(--green);font-weight:750}
+.toc-num{font-size:.72rem;font-weight:800;color:var(--muted);min-width:22px}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.drawer,.drawer-backdrop,.controls,.progress{display:none!important}
+  .shell{display:block;height:auto;padding:0!important}
+  .slide{
+    display:block!important;position:static;width:100%!important;height:auto!important;
+    min-height:0!important;overflow:visible!important;margin:0;padding:12mm 10mm!important;
+    border:0;box-shadow:none;border-radius:0;page-break-after:always;break-after:page;
+  }
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+  .video-resource{display:block!important;position:static!important;float:none!important;
+    width:auto!important;max-width:none!important;margin:10px 0 0!important;
+    break-inside:avoid;page-break-inside:avoid}
+  .card,.callout,.milestone,details,figure,img,svg{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  a{color:#244f40}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Plano Familiar de Desenvolvimento</h1>
-<p>Preparando o guia interativo dos 0 aos 18 anos. O conteúdo está sendo carregado e verificado.</p>
-<div class="track"><span></span></div>
-<p><small>Esta etapa leva alguns segundos na primeira abertura.</small></p>
+<header class="topbar">
+  <button class="top-btn" id="openToc" aria-label="Abrir índice de slides">☰ Índice</button>
+  <div class="brand">Plano Familiar • 0–18 anos</div>
+  <div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Buscar tema (ex.: vacina, engasgo, sono)..." autocomplete="off" aria-label="Buscar no plano"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <button class="top-btn" id="toggleDetails" title="Expandir ou recolher detalhes deste slide">Expandir tudo</button>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Índice da apresentação">
+  <div class="drawer-head"><strong>Sumário (18 slides)</strong><button class="top-btn" id="closeToc" aria-label="Fechar índice">✕</button></div>
+  <div class="drawer-list" id="tocList"></div>
+</aside>
+<div class="progress" id="progress"></div><main class="shell">
+<section class="slide active">
+<div class="kicker">00 • Capa — Plano familiar • nascimento aos 18 anos</div>
+<h1>Crescer com saúde,<br/>curiosidade e autonomia.</h1>
+<p class="lead">Um planejamento sequencial para acompanhar o desenvolvimento, organizar cuidados de saúde e nutrição e propor experiências práticas em família — com foco ampliado dos 0 aos 6 anos.</p>
+<div class="pillrow"><span class="tag">Cuidado responsivo</span><span class="tag">Nutrição e saúde</span><span class="tag">Brincadeiras guiadas</span><span class="tag">Pensamento crítico desde cedo</span><span class="tag">Autonomia gradual</span></div>
+<div class="callout"><b>Como usar:</b> navegue pelos slides com as setas. Role cada página para ver o conteúdo completo; abra os tópicos expansíveis para instruções, adaptações e links. O calendário vacinal foi conferido no Calendário Nacional de Vacinação 2026 e deve ser reconfirmado no serviço de saúde.</div>
+<div class="grid">
+<div class="card"><h3>Princípio orientador</h3><p>Não é um programa de treinamento infantil. É um mapa flexível para oferecer cuidado, oportunidades e experiências adequadas à etapa e à criança.</p></div>
+<div class="card"><h3>O que não fazer</h3><p>Não transformar atividades em provas, antecipar alfabetização formal, comparar crianças ou prometer aumento de QI.</p></div>
+</div>
+<div class="footer"><span>Guia familiar integrado</span><span>Use ← → para navegar</span></div><p class="video-resource small"><a href="https://ncpi.org.br/publicacao/conceitos-basicos-sobre-o-desenvolvimento-infantil/" rel="noopener" target="_blank">NCPI — Conceitos básicos sobre o desenvolvimento infantil (vídeos em português)</a> — Animações sobre arquitetura cerebral, experiências e interação responsiva; materiais traduzidos e adaptados para o português.</p></section>
+<section class="slide">
+<div class="kicker">01 • Visão longitudinal</div><h2>O percurso dos 0 aos 18 anos</h2>
+<div class="timeline">
+<div class="milestone"><b>0–3 meses</b><span>Vínculo, alimentação, sono seguro, regulação e sentidos.</span></div>
+<div class="milestone"><b>3–6 meses</b><span>Interação, vocalização, controle postural e exploração.</span></div>
+<div class="milestone"><b>6–12 meses</b><span>Alimentação complementar, mobilidade e comunicação.</span></div>
+<div class="milestone"><b>1–2 anos</b><span>Linguagem, imitação, marcha e autonomia inicial.</span></div>
+<div class="milestone"><b>2–3 anos</b><span>Faz de conta, emoções, coordenação e autocuidado.</span></div>
+<div class="milestone"><b>3–4 anos</b><span>Cooperação, narrativa, regras simples e investigação.</span></div>
+<div class="milestone"><b>4–5 anos</b><span>Flexibilidade, explicações, criatividade e motricidade.</span></div>
+<div class="milestone"><b>5–6 anos</b><span>Prontidão ampla para a escola, sem escolarização precoce.</span></div>
+<div class="milestone"><b>6–9 anos</b><span>Leitura, matemática, investigação e argumentação.</span></div>
+<div class="milestone"><b>9–12 anos</b><span>Fontes, evidências, pensamento abstrato emergente.</span></div>
+<div class="milestone"><b>12–15 anos</b><span>Identidade, autonomia, pares e pensamento sistêmico.</span></div>
+<div class="milestone"><b>15–18 anos</b><span>Projeto de vida, cidadania e competências adultas.</span></div>
+</div>
+<div class="callout blue">As idades são faixas de planejamento, não metas rígidas. Desenvolvimento varia conforme saúde, oportunidades, temperamento, cultura e necessidades individuais.</div>
+<div class="footer"><span>Referência de organização, não escala diagnóstica</span><span>02 / 18</span></div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia" rel="noopener" target="_blank">UNICEF Brasil — Central da Primeira Infância: miniaulas sobre o começo da vida</a> — Vídeos de especialistas sobre desenvolvimento, cuidado e necessidades nos primeiros anos.</p></section>
+<section class="slide">
+<div class="kicker">02 • Fundamentos do desenvolvimento</div><h2>Dez dimensões que caminham juntas</h2>
+<div class="callout blue"><b>Como interpretar as dez dimensões:</b> saúde e crescimento (vigilância clínica e prevenção); nutrição (crescimento e desenvolvimento); vínculo e emoções (apego e co-regulação); linguagem (interação responsiva e leitura); cognição (exploração e resolução de problemas); pensamento crítico (investigação e avaliação de razões, como objetivo pedagógico gradual); motricidade (movimento e coordenação); artes e cultura (expressão, simbolização e participação cultural); autonomia e convivência (participação e competências sociais); sono e autorregulação (recuperação fisiológica e regulação). O modelo da OMS fundamenta as condições de cuidado, enquanto a literatura do desenvolvimento e a pediatria fundamentam os domínios; não significa que cada dimensão seja uma categoria independente ou tenha um teste próprio.</div>
+<p class="small">Bases: <a href="https://iris.who.int/bitstream/handle/10665/272603/9789241514064-eng.pdf" rel="noopener" target="_blank">OMS/UNICEF/Banco Mundial — Nurturing Care Framework</a>; <a href="https://developingchild.harvard.edu/key-concepts/" rel="noopener" target="_blank">Harvard — conceitos científicos do desenvolvimento</a>; <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" rel="noopener" target="_blank">interações responsivas (“serve and return”)</a>.</p>
+<p class="small">As dez dimensões abaixo são uma organização prática deste guia — não uma escala diagnóstica nem uma lista oficial universal. A base conceitual é o marco <i>Nurturing Care</i> da OMS/UNICEF/Banco Mundial: boa saúde, nutrição adequada, cuidado responsivo, oportunidades de aprendizagem precoce e segurança. Essas condições sustentam domínios interdependentes do desenvolvimento.</p>
+<div class="grid three">
+<div class="card"><h3>Saúde e crescimento</h3><p>Pré-natal, puericultura, vacinação, sono, saúde bucal, visão e audição.</p></div>
+<div class="card"><h3>Nutrição</h3><p>Amamentação, alimentação complementar, variedade, água e relação positiva com a comida.</p></div>
+<div class="card"><h3>Vínculo e emoções</h3><p>Responsividade, co-regulação, segurança afetiva e nomeação de emoções.</p></div>
+<div class="card"><h3>Linguagem</h3><p>Conversar, cantar, narrar, ler e ampliar vocabulário no cotidiano.</p></div>
+<div class="card"><h3>Cognição</h3><p>Memória, atenção, comparação, causa e efeito, resolução de problemas.</p></div>
+<div class="card"><h3>Pensamento crítico</h3><p>Observar, perguntar, testar, justificar, avaliar fontes e rever ideias — desde cedo.</p></div>
+<div class="card"><h3>Motricidade</h3><p>Movimento livre seguro, coordenação, equilíbrio e habilidades motoras.</p></div>
+<div class="card"><h3>Artes e cultura</h3><p>Música, desenho, histórias, natureza, diversidade e criação.</p></div>
+<div class="card"><h3>Autonomia e convivência</h3><p>Autocuidado, tarefas reais, cooperação, limites e participação social.</p></div>
+<div class="card"><h3>Sono, repouso e autorregulação</h3><p>Ritmos de sono, transições, recuperação e co-regulação; sono adequado apoia saúde, atenção, aprendizagem e regulação emocional.</p></div>
+</div>
+<div class="footer"><span>Desenvolvimento integral e interdependente</span><span>03 / 18</span></div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia/aprendizagem-precoce-e-cuidado-responsivo" rel="noopener" target="_blank">UNICEF Brasil — Aprendizagem precoce e cuidado responsivo</a> — Vídeo sobre como as crianças aprendem por meio das brincadeiras e sobre interações responsivas.</p></section>
+<section class="slide">
+<div class="kicker">03 • Gestação e chegada</div><h2>Preparar o ambiente e os cuidados</h2>
+<h3>Puerpério: recuperação materna e apoio concreto do pai/parceiro</h3>
+<p>O pós-parto é uma fase de recuperação física, adaptação hormonal, aprendizagem do cuidado e reorganização familiar. Não deve ser tratado como “volta imediata ao normal”. A divisão de tarefas precisa ser combinada antes do nascimento e revista diariamente, considerando parto, dor, amamentação, sono e recomendações da equipe.</p>
+<div class="grid two">
+<div class="card"><h3>O pai assume tarefas completas — não apenas “ajuda” quando solicitado</h3>
+<ul><li>Assumir refeições, compras, louça, roupa, limpeza essencial, logística de consultas e comunicação com familiares.</li><li>Trocar fraldas, vestir, dar banho quando liberado/orientado, colocar para arrotar, acalmar, carregar e fazer contato pele a pele seguro.</li><li>Proteger blocos de descanso materno; organizar água, comida, almofadas, carregador e itens de amamentação ao alcance.</li><li>Filtrar visitas, combinar duração e horários, impedir visitas com sintomas infecciosos e defender a privacidade da mãe.</li><li>Acompanhar consultas, escutar sem minimizar sintomas e facilitar procura de ajuda profissional.</li></ul></div>
+<div class="card"><h3>Recuperação e sinais que merecem cuidado</h3>
+<ul><li>Priorizar repouso oportunista, alimentação, hidratação, analgesia e cuidados perineais/da cesárea conforme alta e equipe.</li><li>Não impor tarefas domésticas, exercícios ou relações sexuais antes da recuperação e liberação clínica.</li><li>“Baby blues” pode envolver choro e oscilação emocional nos primeiros dias, geralmente transitórios; sintomas intensos, persistentes, incapacitantes ou que pioram exigem avaliação.</li><li>Ideias de autoagressão, de ferir o bebê, confusão, delírios, alucinações ou agitação extrema são urgência: não deixar a mãe sozinha e procurar atendimento imediato.</li></ul></div>
+</div>
+<div class="callout"><b>Divisão operacional sugerida:</b> pai/parceiro fica como responsável primário pela casa e logística; mãe concentra energia na recuperação e alimentação do bebê, se essa for a escolha familiar. O pai pode trazer o bebê para a mamada, ajudar no posicionamento, cuidar do arroto e reassentar o bebê no berço. Se houver fórmula ou leite ordenhado, seguir preparo e armazenamento seguros, sem substituir aleitamento por decisão unilateral. A divisão é negociada, não presumida.</div>
+<p class="small">Fundamentação: <a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_pre_natal_profissionais_saude_1ed.pdf" rel="noopener" target="_blank">Ministério da Saúde — Guia de Pré-Natal para Profissionais (7º passo: orientar parceiros sobre cuidado do RN e apoio à puérpera)</a>; <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf" rel="noopener" target="_blank">Caderneta Brasileira da Gestante — organização da rotina no pós-parto</a>; <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao-pos-parto" rel="noopener" target="_blank">Ministério da Saúde — depressão pós-parto</a>.</p>
+<h3>Choro do bebê: pistas possíveis, não “tradução” infalível</h3>
+<table><thead><tr><th>Contexto/pista</th><th>O que verificar primeiro</th><th>Resposta cuidadosa</th></tr></thead><tbody>
+<tr><td>Fome</td><td>Procura com a boca, vira a cabeça, leva mãos à boca, inquietação; o choro pode ser sinal tardio.</td><td>Oferecer peito/alimentação conforme plano; observar pega, sucção e saciedade.</td></tr>
+<tr><td>Fralda/desconforto térmico</td><td>Fralda molhada/suja, roupa apertada, calor/frio, etiqueta ou fio de cabelo apertando dedo.</td><td>Trocar, ajustar roupa e examinar dedos, pés e região genital.</td></tr>
+<tr><td>Sono/cansaço</td><td>Bocejos, olhar desviado, movimentos desorganizados, irritabilidade após estímulos.</td><td>Reduzir luz/ruído, acolher e oferecer oportunidade de sono seguro.</td></tr>
+<tr><td>Necessidade de contato</td><td>Busca colo, acalma com voz, pele a pele ou movimento suave.</td><td>Colo, contato pele a pele com adulto desperto, voz calma e balanço suave.</td></tr>
+<tr><td>Gases/desconforto após mamada</td><td>Inquietação durante/depois da mamada, arqueamento ou regurgitação; não prova “cólica”.</td><td>Rever posição e pega; pausa para arrotar se necessário. Persistência pede avaliação, não dietas de exclusão por conta própria.</td></tr>
+<tr><td>Excesso de estímulo</td><td>Vira o rosto, fecha os olhos, agita braços/pernas, chora em ambiente barulhento.</td><td>Diminuir estímulos, falar baixo, fazer pausa e acolher.</td></tr>
+<tr><td>Choro inconsolável ou diferente do habitual</td><td>Febre, dificuldade respiratória, recusa alimentar, vômitos repetidos, prostração, alteração de cor, dor ou lesão.</td><td>Não atribuir automaticamente a cólica; procurar avaliação. Em bebê pequeno com febre, buscar orientação médica imediata.</td></tr>
+</tbody></table>
+<p class="small">Não existe um código universal de sons que permita identificar com certeza fome, dor ou cólica. O padrão varia entre bebês e as causas se sobrepõem. Nunca sacudir o bebê. Se o cuidador estiver no limite, colocar o bebê de barriga para cima em berço vazio e seguro, afastar-se brevemente para se recompor e pedir ajuda.</p>
+<p class="small">Leituras: <a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" rel="noopener" target="_blank">NHS — acalmar o bebê e causas comuns do choro</a>; <a href="https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-To-Your-Babys-Cries.aspx" rel="noopener" target="_blank">AAP/HealthyChildren — responder ao choro</a>.</p>
+<h3>Massagem infantil: toque gentil, não tratamento para cólica</h3>
+<ul><li>Escolher momento em que o bebê esteja acordado, calmo e receptivo; não massagear logo após mamada, durante febre, doença aguda, irritação cutânea ou quando demonstrar desconforto.</li><li>Começar com mãos aquecidas e movimentos lentos, superficiais e suaves nas pernas, braços, costas e pés; manter contato visual e interromper se o bebê desviar, enrijecer, chorar ou sinalizar que não quer.</li><li>Não pressionar fontanela, coluna, abdome, articulações ou pescoço; não fazer manipulações, alongamentos forçados nem “massagem para soltar gases” vigorosa.</li><li>Óleos e loções não são necessários. Evitar óleos essenciais, fragrâncias, produtos adultos e substâncias caseiras; se usar emoliente, escolher produto simples próprio para bebê e conversar com pediatra em caso de prematuridade, eczema ou alergia.</li></ul>
+<div class="callout">A OMS admite que massagem corporal suave possa ser considerada em recém-nascidos saudáveis a termo, mas classifica a certeza da evidência como baixa a muito baixa; não há técnica, frequência ou óleo universalmente comprovado. Trate como interação afetiva opcional, não como terapia ou promessa de ganho de peso/sono.</div>
+<p class="small">Fonte: <a href="https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab156/" rel="noopener" target="_blank">OMS 2025 — recomendações de cuidado materno e neonatal pós-natal</a>.</p>
+<h3>Higiene e pele do recém-nascido</h3>
+<ul><li>Banho não precisa ser diário; 2–3 vezes por semana pode bastar, mantendo higiene de pregas, rosto, mãos e área de fralda. Nunca deixar o bebê sozinho na água, nem por segundos.</li><li>Água morna, ambiente aquecido, material preparado antes; apoiar cabeça e pescoço. Secar por pressão suave, sobretudo nas pregas. Não introduzir cotonetes no canal auditivo.</li><li>Preferir limpador suave, sem perfume, próprio para bebê; evitar talcos, perfumes, óleos essenciais e excesso de produtos. Hidratante sem fragrância pode ser indicado conforme pele e orientação pediátrica.</li><li>Área da fralda: trocar com frequência, limpar sem fricção, secar, permitir períodos curtos sem fralda e usar creme barreira quando necessário. Procurar avaliação se houver feridas, bolhas, pus, febre ou lesão persistente.</li><li>Coto umbilical: manter limpo e seco e seguir orientação da maternidade/UBS; procurar atendimento se houver vermelhidão que se espalha, secreção, mau cheiro ou febre.</li></ul>
+<p class="small">Fontes: <a href="https://www.sbp.com.br/pediatria-para-familias/primeira-infancia/banho-do-bebe/" rel="noopener" target="_blank">SBP — banho do bebê</a>; <a href="https://www.sbp.com.br/fileadmin/user_upload/24424g-GPA_ISBN_-_Cuidado_Pele_e_Anexos_do_RN.pdf" rel="noopener" target="_blank">SBP — cuidado da pele e anexos do recém-nascido</a>; <a href="https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/" rel="noopener" target="_blank">NHS — higiene e banho</a>.</p>
+<div class="grid">
+<div class="card"><h3>Antes do nascimento</h3><ul><li>Manter pré-natal e esclarecer dúvidas com a equipe.</li><li>Verificar vacinação materna e orientações sobre aleitamento.</li><li>Preparar local de sono seguro e itens essenciais.</li><li>Planejar apoio aos cuidadores, descanso e divisão de tarefas.</li></ul></div>
+<div class="card"><h3>Primeiras semanas</h3><ul><li>Contato, colo, resposta ao choro e alimentação responsiva.</li><li>Observar pega, sucção, diurese, evacuações e ganho de peso com a equipe.</li><li>Realizar triagens neonatais e consultas indicadas.</li><li>Registrar vacinas e consultas na Caderneta da Criança.</li></ul></div>
+</div>
+<p class="video-resource small"><a href="https://youtu.be/O2JfJZDOr2I" rel="noopener" target="_blank">UFTM — Boas práticas: banho do recém-nascido na banheira</a> — Demonstração educativa construída em pesquisa de doutorado, com etapas antes, durante e depois do banho.</p><details><summary>Sono seguro do bebê — pontos essenciais</summary><ul><li>Colocar para dormir de barriga para cima, em todas as sonecas e à noite.</li><li>Superfície firme, plana e não inclinada; berço sem travesseiros, protetores, cobertores soltos ou brinquedos.</li><li>Evitar superaquecimento e fumaça de tabaco.</li><li>Tempo de bruços é somente quando acordado e sob supervisão direta.</li></ul><p>Orientação individual deve ser discutida com pediatra, especialmente em prematuridade ou condições clínicas.</p></details>
+<details><summary>Triagens e acompanhamento</summary><p>Conferir com a maternidade/UBS os testes do pezinho, orelhinha, olhinho, coraçãozinho e linguinha conforme protocolos locais; acompanhar crescimento e desenvolvimento nas consultas.</p><p><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca" rel="noopener" target="_blank">Saúde da criança — Ministério da Saúde</a> · <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta" rel="noopener" target="_blank">Caderneta da Criança</a></p></details>
+<div class="callout danger"><strong>SONO SEGURO — prevenção de sufocação e morte súbita</strong><br/>
+Em todo sono, inclusive sonecas: colocar o bebê <b>de barriga para cima</b>, em colchão firme, plano e não inclinado, com lençol bem ajustado. O berço deve ficar vazio: sem travesseiro, protetor lateral, rolinhos, posicionadores, cobertor solto, brinquedos, “naninhas” ou bichos de pelúcia. Não usar superfícies improvisadas, sofá ou poltrona.</div>
+<details><summary>Checklist de sono seguro — conferir antes de cada sono</summary>
+<ul>
+<li><b>Compartilhar o quarto, não a cama:</b> bebê em berço próprio no quarto dos responsáveis, idealmente pelo menos nos primeiros 6 meses; nunca na mesma superfície de sono.</li>
+<li><b>Temperatura e roupa:</b> evitar excesso de roupas, superaquecimento e cobrir a cabeça. Preferir roupa adequada ou saco de dormir próprio, sem peso; não usar cobertores soltos.</li>
+<li><b>Posição:</b> sempre iniciar o sono de barriga para cima. Se já rola sozinho nos dois sentidos, continuar colocando de barriga para cima; não é necessário reposicioná-lo repetidamente se mudar de posição por conta própria.</li>
+<li><b>Ambiente:</b> manter o ambiente livre de fumaça. Nunca adormecer com o bebê em sofá ou poltrona; evitar álcool, sedativos e substâncias que reduzam a capacidade de resposta do cuidador.</li>
+<li><b>Amamentação:</b> apoiar o aleitamento materno, quando possível, pois está associado à redução do risco de morte relacionada ao sono.</li>
+<li><b>Dispositivos:</b> cadeirinhas, bebê-conforto, carrinhos, balanços e slings não substituem uma superfície plana e firme para o sono rotineiro; transferir para o berço assim que possível, seguindo as orientações do fabricante.</li>
+</ul>
+<p class="small">Sono seguro reduz riscos, mas não elimina totalmente a possibilidade de morte súbita. Siga também as orientações individuais da equipe pediátrica.</p>
+</details>
+<div class="footer"><span>O acompanhamento profissional não é substituído por este guia</span><span>04 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">04 • Calendário vacinal 2026</div><h2>Vacinas da criança — SUS</h2>
+<h3>Por que proteger cedo? Dados brasileiros de doenças preveníveis</h3>
+<p class="small">Os gráficos abaixo usam indicadores diferentes (casos, internações ou óbitos) e períodos explicitados. Não são uma comparação direta de risco individual entre doenças: servem para mostrar carga e gravidade, sobretudo na primeira infância.</p>
+<div class="grid two">
+<div class="card"><h3>VSR: hospitalizações por SRAG em menores de 2 anos</h3><svg aria-label="Casos de SRAG por VSR em menores de dois anos no Brasil em 2024: 22.940, incluindo 15.702 em menores de seis meses" role="img" viewbox="0 0 520 210"><line stroke="#777" x1="155" x2="155" y1="25" y2="180"></line><text font-size="14" x="5" y="65">Menores de 2 anos</text><rect fill="#397d68" height="34" rx="5" width="300" x="155" y="42"></rect><text font-size="14" x="462" y="65">22.940</text><text font-size="14" x="5" y="125">Menores de 6 meses</text><rect fill="#74a998" height="34" rx="5" width="205" x="155" y="102"></rect><text font-size="14" x="368" y="125">15.702</text><text fill="#666" font-size="11" x="155" y="195">Brasil • 2024 • internações SRAG com VSR</text></svg><p class="small">Em 2024, foram registrados 22.940 casos de SRAG por VSR em menores de 2 anos, incluindo 15.702 em menores de 6 meses. É um dos motivos para a estratégia de proteção materna/infantil contra VSR, conforme calendário e critérios vigentes.</p></div>
+<div class="card"><h3>Meningite pneumocócica: gravidade</h3><svg aria-label="Entre 2023 e 2025 no Brasil, 589 casos e 187 mortes por meningite pneumocócica em menores de cinco anos" role="img" viewbox="0 0 520 210"><line stroke="#777" x1="155" x2="155" y1="25" y2="180"></line><text font-size="14" x="5" y="65">Casos &lt;5 anos</text><rect fill="#397d68" height="34" rx="5" width="270" x="155" y="42"></rect><text font-size="14" x="432" y="65">589</text><text font-size="14" x="5" y="125">Óbitos &lt;5 anos</text><rect fill="#b65b52" height="34" rx="5" width="82" x="155" y="102"></rect><text font-size="14" x="245" y="125">187</text><text fill="#666" font-size="11" x="155" y="195">Brasil • 2023–2025 • meningite pneumocócica</text></svg><p class="small">A fonte oficial também registra 4,6 mil casos e 1,4 mil óbitos em todas as idades no período; entre menores de 5 anos, 589 casos e 187 óbitos (dados da publicação consultada; a série epidemiológica foi atualizada em publicação posterior). Use como indicador de gravidade, não como previsão individual.</p></div>
+</div>
+<div class="callout">Vacinar reduz risco de infecção, formas graves, hospitalização e transmissão comunitária. A incidência observada após vacinação não representa o risco sem vacina: coberturas, vigilância, circulação de agentes e subnotificação mudam os números. Para decisão individual, use o calendário oficial e avaliação pediátrica.</div>
+<p class="small">Fontes: <a href="https://www.gov.br/saude/pt-br/vacinacao/informes-tecnicos/estrategia-de-vacinacao-contra-o-virus-sincicial-respiratorio-em-gestantes" rel="noopener" target="_blank">Ministério da Saúde — dados VSR 2024/2025</a>; <a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2026/junho/ministerio-da-saude-inicia-aplicacao-da-vacina-pneumo-20-em-todo-o-pais/" rel="noopener" target="_blank">Ministério da Saúde — meningite pneumocócica, 2023–2025</a>.</p>
+<p class="small">Resumo do Calendário Nacional de Vacinação 2026 para crianças. O calendário pode mudar; a equipe da sala de vacina deve conferir idade, histórico, condições clínicas, intervalos e campanhas vigentes.</p>
+<table>
+<thead><tr><th>Idade</th><th>Vacinas previstas no calendário de rotina</th></tr></thead>
+<tbody>
+<tr><td><b>Ao nascer</b></td><td>Hepatite B (dose) e BCG (dose única).</td></tr>
+<tr><td><b>2 meses</b></td><td>Penta 1ª; VIP 1ª; rotavírus 1ª; pneumocócica conjugada 20-valente 1ª.</td></tr>
+<tr><td><b>3 meses</b></td><td>Meningocócica C 1ª.</td></tr>
+<tr><td><b>4 meses</b></td><td>Penta 2ª; VIP 2ª; rotavírus 2ª; pneumocócica conjugada 10-valente 2ª.</td></tr>
+<tr><td><b>5 meses</b></td><td>Meningocócica C 2ª.</td></tr>
+<tr><td><b>6 meses</b></td><td>Penta 3ª; VIP 3ª; influenza anual; covid-19 1ª dose (esquema de rotina indicado pelo MS).</td></tr>
+<tr><td><b>7 meses</b></td><td>Covid-19 2ª dose.</td></tr>
+<tr><td><b>9 meses</b></td><td>Covid-19 3ª dose; febre amarela 1ª.</td></tr>
+<tr><td><b>12 meses</b></td><td>Pneumocócica 20-valente reforço; meningocócica ACWY; tríplice viral 1ª.</td></tr>
+<tr><td><b>15 meses</b></td><td>DTP reforço 1; VIP reforço 1; tríplice viral 2ª; varicela 1ª; hepatite A.</td></tr>
+<tr><td><b>4 anos</b></td><td>DTP reforço 2; VIP reforço 2; varicela 2ª; febre amarela reforço.</td></tr>
+<tr><td><b>9 anos</b></td><td>HPV4 (dose única na rotina, conforme calendário vigente).</td></tr>
+</tbody></table>
+<div class="callout">A influenza é anual entre 6 meses e 5 anos, 11 meses e 29 dias. Na primeira vacinação, podem ser necessárias duas doses com intervalo de 30 dias. O esquema de covid-19 pode variar para imunocomprometidos.</div>
+<div class="callout"><b>Transição da vacina pneumocócica em 2026:</b> a sequência VPC20 aos 2 meses, VPC10 aos 4 meses e reforço VPC20 aos 12 meses é intencional e está prevista pelo Ministério da Saúde enquanto ocorre a substituição gradual dos estoques da VPC10. Crianças com doses anteriores ou esquemas iniciados com outras valências precisam de conferência individual do histórico e dos intervalos; não reinicie nem acrescente doses por conta própria.</div>
+<div class="footer"><span>Fonte: Ministério da Saúde, calendário 2026</span><span>05 / 18</span></div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia" rel="noopener" target="_blank">UNICEF Brasil — Miniaula com especialistas: vacinas</a> — Especialista explica a importância das vacinas e responde dúvidas frequentes das famílias.</p></section>
+<section class="slide">
+<div class="kicker">05 • Vacinação — observações importantes</div><h2>Como usar o calendário sem errar</h2>
+<h3>Vacinas complementares e diferenças entre SUS e rede privada</h3>
+<table><thead><tr><th>Vacina/estratégia</th><th>Situação geral em 2026</th><th>Como interpretar</th></tr></thead><tbody>
+<tr><td>Meningocócica B</td><td>Recomendada pela SBIm para lactentes; não integra a rotina universal do PNI na fonte consultada; disponível em serviços privados.</td><td>Vale discutir com pediatra: doença invasiva é menos frequente que viroses comuns, mas pode evoluir rapidamente e ser grave. A decisão considera idade, esquema e disponibilidade.</td></tr>
+<tr><td>Meningocócica ACWY</td><td>PNI inclui dose aos 12 meses e estratégia para adolescentes; rede privada pode oferecer esquema infantil ampliado conforme SBIm.</td><td>Não duplicar doses automaticamente: conferir o que já foi aplicado e o calendário vigente.</td></tr>
+<tr><td>Influenza tetravalente</td><td>PNI oferece vacina sazonal conforme estratégia pública; rede privada pode oferecer formulações tetravalentes.</td><td>Não atrasar a vacinação aguardando uma formulação específica. A composição muda conforme temporada.</td></tr>
+<tr><td>Pneumocócicas 15/20-valente</td><td>O PNI passou a disponibilizar a pneumocócica 20-valente em 2026 para crianças, em transição gradual a partir da VPC10.</td><td>Durante a transição, a rotina combina VPC20 aos 2 meses, VPC10 aos 4 meses e reforço VPC20 aos 12 meses. Após o esgotamento dos estoques de VPC10, o esquema passará a usar VPC20. Não presumir que a 15-valente privada seja “melhor”; histórico, idade, intervalos e condições clínicas devem ser avaliados.</td></tr>
+<tr><td>HPV nonavalente</td><td>PNI oferece HPV4 na faixa de rotina; rede privada pode oferecer HPV9.</td><td>Benefício incremental depende de idade, doses anteriores e disponibilidade; discutir antes de comprar, sem reiniciar esquema.</td></tr>
+</tbody></table>
+<p class="small">A SBIm publica calendário comparativo PNI/rede privada, mas disponibilidade, registro e incorporação podem mudar. O pediatra deve conferir o calendário do ano, o histórico e eventuais condições especiais antes de recomendar gasto particular.</p>
+<p class="small">Referências: <a href="https://www.sbim.org.br/calendario-de-vacinacao/calendarios-sbim" rel="noopener" target="_blank">SBIm — Calendário da Criança 2026/2027</a>; <a href="https://familia.sbim.org.br/seu-calendario/crianca" rel="noopener" target="_blank">SBIm — calendário infantil e notas por vacina</a>; <a href="https://familia.sbim.org.br/onde-se-vacinar" rel="noopener" target="_blank">SBIm — onde cada vacina está disponível</a>; <a href="https://www.gov.br/saude/pt-br/vacinacao/calendario" rel="noopener" target="_blank">PNI — calendário oficial</a>.</p>
+<div class="grid">
+<div class="card"><h3>Conferir sempre o cartão</h3><p>O quadro anterior é agenda de rotina, não substitui avaliação do histórico. Doses atrasadas geralmente podem ser atualizadas; não reinicie esquemas por conta própria.</p></div>
+<div class="card"><h3>Janelas específicas</h3><p>Rotavírus tem limites etários para cada dose. Não adie sem conversar com a sala de vacina. Febre amarela antecipada entre 6–8 meses só em situações excepcionais e após avaliação de risco-benefício.</p></div>
+<div class="card"><h3>Condições especiais</h3><p>Prematuridade, imunossupressão, alergias graves, doenças crônicas, viagens e surtos podem alterar recomendações.</p></div>
+<div class="card"><h3>Adolescência</h3><p>Conferir HPV, hepatite B, meningocócica ACWY, febre amarela, tríplice viral, dT e demais doses conforme histórico e calendário para adolescentes.</p></div>
+</div>
+<p class="video-resource small"><a href="https://www.sbim.org.br/familia/videos" rel="noopener" target="_blank">SBIm — Vídeos para famílias: planejando a vacinação</a> — Conteúdo em português com especialistas da Sociedade Brasileira de Imunizações sobre planejamento vacinal.</p><details><summary>Abrir calendário oficial atualizado</summary><p><a href="https://www.gov.br/saude/pt-br/vacinacao/calendario" rel="noopener" target="_blank">Calendário Nacional de Vacinação — Ministério da Saúde</a></p><p><a href="https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf" rel="noopener" target="_blank">Instrução Normativa do Calendário Nacional de Vacinação 2026 (PDF)</a></p></details>
+<details><summary>Vacinas de adolescentes — referência de rotina</summary><p>O calendário para adolescentes contempla atualização conforme histórico, incluindo HPV4, hepatite B, febre amarela e dT; meningocócica ACWY possui indicação por faixa etária e estratégia vigente. Acesse o calendário oficial, pois esquemas e campanhas podem ser atualizados.</p></details>
+<div class="footer"><span>Revisar links oficiais antes de cada consulta</span><span>06 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">06 • Nutrição — 0 a 2 anos</div><h2>Amamentação, porções e alimentação complementar</h2>
+<h3>Cortes e consistências: reduzir riscos sem atrasar a progressão de texturas</h3>
+<p><b>Não existe tamanho que torne qualquer alimento “à prova de engasgo”.</b> A forma, dureza, elasticidade, textura, maturidade oral e postura importam. O objetivo é adaptar cada alimento para que seja macio, esmagável entre os dedos e compatível com a habilidade da criança, sempre com supervisão direta.</p>
+<table><thead><tr><th>Alimento</th><th>Preparação mais segura para crianças pequenas</th><th>Evitar</th></tr></thead><tbody>
+<tr><td>Uva, tomate-cereja, cereja</td><td>Retirar caroço; cortar longitudinalmente em quatro partes (em quartos), e depois ajustar se necessário à habilidade.</td><td>Inteiros, metades redondas ou rodelas.</td></tr>
+<tr><td>Salsicha/linguiça</td><td>Preferir não oferecer; se oferecida, retirar pele e cortar longitudinalmente em tiras finas e curtas, adaptadas à idade.</td><td>Rodelas, moedas e pedaços cilíndricos.</td></tr>
+<tr><td>Cenoura, maçã, pera firme</td><td>Cozinhar até ficar muito macia; ralar finamente ou oferecer em lâminas/formatos apropriados à habilidade, sem partes duras.</td><td>Pedaços crus duros, cubos rígidos ou fatias espessas.</td></tr>
+<tr><td>Carne e frango</td><td>Bem cozidos, sem osso/cartilagem; desfiados finamente ou picados e úmidos. Carne moída deve estar macia e sem grumos secos.</td><td>Cubos grandes, fibras longas, pedaços secos e ossos.</td></tr>
+<tr><td>Peixe</td><td>Bem cozido, cuidadosamente desfiado e revisado para retirar todas as espinhas.</td><td>Espinhas, pele rígida e pedaços grandes.</td></tr>
+<tr><td>Feijão, ervilha, grão-de-bico</td><td>Amassar ou esmagar individualmente no início; avançar textura quando a criança manejar bem.</td><td>Grãos inteiros duros em lactentes iniciantes.</td></tr>
+<tr><td>Castanhas, amendoim, sementes</td><td>Nunca inteiros ou picados para crianças pequenas; se introduzidos como alergênicos, usar pasta lisa bem diluída/espalhada em camada fina e com orientação apropriada.</td><td>Inteiros, pedaços, colheradas espessas de pasta ou manteiga de amendoim.</td></tr>
+<tr><td>Pipoca, balas, chicletes, marshmallow</td><td>Não oferecer a crianças pequenas; manter fora de alcance.</td><td>Qualquer forma antes de maturidade suficiente; pipoca e balas duras são alto risco.</td></tr>
+</tbody></table>
+<div class="callout"><b>Postura e supervisão:</b> criança sentada, tronco ereto e cabeça estável em cadeira adequada; acordada, calma e observada por adulto ao alcance do braço. Nada de comer deitada, andando, correndo, brincando, no carrinho ou no carro em movimento. Sem tela ou distração que reduza a supervisão. Não colocar comida na boca à força.</div>
+<h3>Líquidos: engasgo reflexo não é igual a obstrução por alimento sólido</h3>
+<ul><li>Oferecer mamadeira/peito com bebê bem posicionado, cabeça e tronco alinhados, sem alimentar deitado horizontalmente.</li><li>Na mamadeira, manter o bebê semi-inclinado e a mamadeira mais horizontal, permitindo pausas e fluxo controlado; nunca apoiar a mamadeira ou deixá-lo beber sozinho.</li><li>Não aumentar o furo do bico, não engrossar líquidos e não adicionar cereal à mamadeira sem indicação clínica.</li><li>Um episódio isolado de tosse/engasgo com leite pode ser reflexo protetor; interromper, posicionar sentado/semissentado, limpar apenas o excesso visível e observar. Não aplicar automaticamente manobras de desengasgo para corpo estranho sólido em engasgo por líquido.</li><li>Tosse ou engasgos repetidos durante mamadas, respiração “molhada”, mudança de cor, pausas respiratórias, mamadas muito longas, infecções respiratórias recorrentes ou baixo ganho de peso exigem avaliação pediátrica e possível avaliação fonoaudiológica da deglutição.</li></ul>
+<div class="callout danger"><b>Correção de segurança:</b> as manobras de 5 golpes nas costas + 5 compressões torácicas para menores de 1 ano destinam-se à obstrução grave por corpo estranho sólido/semissólido. A SBP diferencia isso do engasgo por líquido. Se houver dificuldade respiratória persistente, cianose, apneia ou perda de consciência, acione o serviço de emergência e siga orientação profissional; não improvise manobras.</div>
+<p class="small">Fontes: <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html" rel="noopener" target="_blank">CDC — riscos de engasgo e preparo de alimentos</a>; <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html" rel="noopener" target="_blank">CDC — texturas e cortes</a>; <a href="https://www.sbp.com.br/obstrucao-de-vias-aereas-por-corpo-estranho-e-engasgo-por-liquidos-o-que-fazer-2/" rel="noopener" target="_blank">SBP 2025 — guia prático: obstrução por corpo estranho e engasgo por líquidos (página oficial)</a>; <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/aspiracao-de-corpo-estranho/" rel="noopener" target="_blank">SBP — aspiração de corpo estranho</a>.</p>
+<h3>Quantas vezes oferecer comida por dia?</h3>
+<p>O leite materno continua em livre demanda. As refeições complementares aumentam gradualmente — não se deve começar oferecendo quatro pratos completos logo no primeiro dia.</p>
+<table><thead><tr><th>Idade</th><th>Ofertas de alimentos complementares</th><th>Organização sugerida</th></tr></thead><tbody>
+<tr><td><b>6 meses</b></td><td>Começar com 1 refeição principal e fruta; progredir para 2 frutas + 1 refeição principal conforme adaptação.</td><td>Fruta no meio da manhã; almoço; fruta à tarde. Leite materno nos demais horários e sempre que desejar.</td></tr>
+<tr><td><b>7–8 meses</b></td><td>4 ofertas: 2 refeições principais + 2 frutas.</td><td>Fruta de manhã; almoço; fruta à tarde; jantar. Leite materno em livre demanda.</td></tr>
+<tr><td><b>9–11 meses</b></td><td>4 ofertas: 2 refeições principais + 2 frutas.</td><td>Manter a rotina; avançar textura e autonomia. Leite materno em livre demanda; quando não houver aleitamento, seguir o plano individual de fórmula ou eventual transição alimentar orientada pela equipe de saúde.</td></tr>
+<tr><td><b>12–23 meses</b></td><td>5 refeições: café da manhã, lanche da manhã, almoço, lanche da tarde e jantar.</td><td>Comida da família adaptada; leite materno pode continuar até 2 anos ou mais.</td></tr>
+</tbody></table>
+<p class="small">Aos 6 meses há variação entre materiais oficiais quanto à progressão inicial: a Caderneta descreve três ofertas complementares ao dia e o Guia detalha a introdução gradual. Siga a prontidão, aceitação e orientação da equipe de saúde. Não force a progressão.</p>
+<div class="callout"><b>Leite no primeiro ano:</b> a alimentação complementar não substitui o aleitamento materno; quando a criança não é amamentada, a fórmula infantil ou eventual transição para outro leite deve seguir orientação individualizada da equipe de saúde. O Guia Alimentar do Ministério da Saúde traz critérios específicos para crianças não amamentadas, inclusive sobre possível transição a partir dos 9 meses. Iogurte, queijo e outros derivados não equivalem à fórmula ou ao leite principal e devem ser introduzidos conforme idade, preparo e orientação pediátrica.</div>
+<h3>Horários e intervalos: exemplo flexível</h3>
+<table><thead><tr><th>Momento</th><th>Horário ilustrativo</th><th>Oferta</th></tr></thead><tbody>
+<tr><td>Ao acordar</td><td>6h30–7h30</td><td>Leite materno; a partir de 12 meses, café da manhã com fruta ou cereal/raiz.</td></tr>
+<tr><td>Lanche da manhã</td><td>9h–10h</td><td>Fruta amassada/raspada ou em corte seguro + leite materno.</td></tr>
+<tr><td>Almoço</td><td>11h30–12h30</td><td>Refeição principal completa.</td></tr>
+<tr><td>Lanche da tarde</td><td>14h30–15h30</td><td>Fruta + leite materno; após 1 ano, pode alternar com cereal/raiz apropriado.</td></tr>
+<tr><td>Jantar</td><td>17h30–18h30</td><td>Refeição principal completa a partir de 7 meses; aos 6 meses, leite materno.</td></tr>
+<tr><td>Antes de dormir / durante a noite</td><td>Conforme rotina</td><td>Leite materno em livre demanda.</td></tr>
+</tbody></table>
+<div class="callout">Os horários são exemplos, não prescrição. Não existe intervalo universal obrigatório em minutos. Use horários familiares previsíveis e intervalos regulares, mas sem rigidez: evite oferecer comida continuamente entre as refeições e respeite fome, saciedade, sono e amamentação em livre demanda. Ofereça água potável entre as refeições. Não atrase comida se a criança demonstrar fome nem force se estiver saciada.</div>
+<h3>Quanto colocar no prato? Colheres, volume e gramas</h3>
+<table><thead><tr><th>Idade</th><th>Quantidade de referência por refeição principal</th><th>Equivalência aproximada em peso*</th><th>Textura</th></tr></thead><tbody>
+<tr><td>6 meses</td><td>Começar com 2–3 colheres de sopa no total; o Guia também sugere iniciar com cerca de 1 colher de sobremesa de cada grupo.</td><td>Em torno de 30–45 g de preparação úmida, apenas como conversão grosseira.</td><td>Bem amassada com garfo, espessa; alimentos separados.</td></tr>
+<tr><td>7–8 meses</td><td>3–4 colheres de sopa no total.</td><td>Em torno de 45–60 g.</td><td>Menos amassada ou picada; alimentos macios para pegar com a mão.</td></tr>
+<tr><td>9–11 meses</td><td>4–5 colheres de sopa no total.</td><td>Em torno de 60–75 g.</td><td>Picada, macia, próxima à comida da família; carne desfiada/picada.</td></tr>
+<tr><td>12–23 meses</td><td>5–6 colheres de sopa como referência inicial; pode aceitar mais.</td><td>Em torno de 75–90 g.</td><td>Comida da família em cortes seguros, incentivando autonomia.</td></tr>
+</tbody></table>
+<p class="small">*Atenção: o Ministério da Saúde e a SBP expressam essas referências principalmente em colheres, não em metas universais de gramas. A conversão acima usa aproximadamente 15 g por colher de sopa de preparação úmida e varia muito: purê, arroz, feijão, carne e legumes têm densidades diferentes. Não pese para obrigar a criança a atingir um número. Ofereça pequenas quantidades, sirva mais se pedir e pare diante dos sinais de saciedade. A curva de crescimento, não o prato vazio, orienta se a ingestão está adequada.</p>
+<h3>Como montar uma refeição principal completa</h3>
+<p>Em cada almoço/jantar, combine <b>1 cereal ou raiz/tubérculo + 1 leguminosa + 1 carne/ovo + 1 ou mais legumes/verduras</b>. Deixe os alimentos separados no prato, para a criança conhecer sabores e texturas. Inclua fonte de ferro diariamente, como carne, frango, peixe de baixo teor de mercúrio, ovo ou feijão/lentilha; combine leguminosas com alimentos ricos em vitamina C, como fruta ou hortaliça, para favorecer a absorção do ferro vegetal.</p>
+<h3>Cardápio ilustrativo — 6 a 11 meses</h3>
+<p>Não é dieta fechada: alterne ingredientes, respeite alergias/condições clínicas e adapte textura e cortes à habilidade da criança. O leite materno segue como alimento central no primeiro ano.</p>
+<div class="grid">
+<div class="card"><span class="tag">6 meses • exemplo de dia</span><h3>Início gradual</h3><ul><li>Manhã: leite materno.</li><li>Lanche: banana bem amassada.</li><li>Almoço: arroz bem cozido + feijão amassado + abóbora + carne bovina bem cozida e desfiada.</li><li>Tarde: mamão amassado.</li><li>Jantar/noite: leite materno.</li></ul></div>
+<div class="card"><span class="tag">7–8 meses • exemplo de dia</span><h3>Quatro ofertas</h3><ul><li>Manhã: pera madura raspada/amassada.</li><li>Almoço: batata-doce + lentilha + frango desfiado + abobrinha.</li><li>Tarde: manga madura amassada.</li><li>Jantar: arroz + feijão + carne moída bem cozida + cenoura e couve macias.</li></ul></div>
+<div class="card"><span class="tag">9–11 meses • exemplo de dia</span><h3>Textura mais avançada</h3><ul><li>Manhã: banana em corte seguro ou amassada.</li><li>Almoço: mandioca + feijão + peixe bem cozido, sem espinhas + brócolis macio.</li><li>Tarde: abacate amassado.</li><li>Jantar: arroz + grão-de-bico amassado + ovo bem cozido + chuchu e abóbora.</li></ul></div>
+</div>
+<p class="video-resource small"><a href="https://www.youtube.com/watch?v=cEVcQMFgs1g" rel="noopener" target="_blank">Ministério da Saúde — Como fazer a pega e quais posições usar na amamentação</a> — Demonstração de pega, posições e orientações práticas para amamentar.</p><details><summary>Cardápio rotativo de 7 dias — ideias para almoço e jantar</summary>
+<table><thead><tr><th>Dia</th><th>Almoço</th><th>Jantar</th></tr></thead><tbody>
+<tr><td>1</td><td>Arroz, feijão, carne bovina desfiada, abóbora e couve.</td><td>Batata, lentilha, frango e abobrinha.</td></tr>
+<tr><td>2</td><td>Mandioquinha, feijão-fradinho, frango e cenoura.</td><td>Arroz, ervilha, ovo bem cozido e chuchu.</td></tr>
+<tr><td>3</td><td>Batata-doce, lentilha, carne moída e brócolis.</td><td>Polenta macia, feijão, frango e abóbora.</td></tr>
+<tr><td>4</td><td>Arroz, feijão-preto, peixe sem espinhas e abobrinha.</td><td>Mandioca, grão-de-bico, carne desfiada e beterraba.</td></tr>
+<tr><td>5</td><td>Inhame, feijão, frango e couve-flor.</td><td>Arroz, lentilha, ovo bem cozido e cenoura.</td></tr>
+<tr><td>6</td><td>Macarrão pequeno bem cozido, feijão, carne e abóbora.</td><td>Batata, ervilha, frango e vagem bem macia.</td></tr>
+<tr><td>7</td><td>Arroz, feijão, carne e mix de legumes macios.</td><td>Cuscuz de milho úmido, lentilha, ovo e abobrinha.</td></tr>
+</tbody></table>
+<p class="small">Use o mesmo cardápio-base da família, mas prepare sem caldos prontos e sem excesso de sal; retire a porção do bebê antes de ajustar o sal dos adultos. Ajuste o corte, textura e ingredientes à idade. Peixe sempre bem cozido e sem espinhas; ovo completamente cozido.</p></details>
+<h3>O que evitar — e por quê</h3>
+<table><thead><tr><th>Evitar</th><th>Motivo principal</th></tr></thead><tbody>
+<tr><td><b>Mel antes de 12 meses</b></td><td>Risco de botulismo infantil por esporos de <i>Clostridium botulinum</i>, mesmo em pequenas quantidades e mesmo quando usado em preparações.</td></tr>
+<tr><td><b>Açúcar e produtos adoçados até 2 anos</b></td><td>Favorecem preferência por sabor muito doce, cáries e substituição de alimentos nutritivos.</td></tr>
+<tr><td><b>Ultraprocessados</b> (refrigerantes, sucos de caixinha/pó, biscoitos recheados, salgadinhos, embutidos, macarrão instantâneo, papinhas industrializadas)</td><td>Em geral têm excesso de açúcar, sódio e/ou gorduras, aditivos e textura/sabor que podem deslocar comida caseira e dificultar a formação de hábitos variados.</td></tr>
+<tr><td><b>Sal em excesso, temperos em cubo/sachê e caldos prontos</b></td><td>Elevam o sódio; habituam o paladar a sabores muito salgados. Use alho, cebola, ervas e especiarias sem picância intensa.</td></tr>
+<tr><td><b>Suco, chá, refrigerante e bebidas adoçadas</b></td><td>Podem substituir leite e alimentos, reduzir ingestão de nutrientes e acostumar ao sabor doce. Prefira fruta inteira e água; não oferecer água/chás antes dos 6 meses.</td></tr>
+<tr><td><b>Substituir leite materno/fórmula por leite de vaca sem orientação</b></td><td>Não faça a troca por conta própria. O Guia Alimentar do Ministério da Saúde prevê orientação específica para crianças não amamentadas e admite possível transição para leite de vaca integral a partir dos 9 meses em situações definidas. Iogurte, queijos e outros derivados não substituem a alimentação láctea principal e devem seguir orientação pediátrica.</td></tr>
+<tr><td><b>Ovos, carnes, peixes e leite não pasteurizados ou malcozidos</b></td><td>Maior risco de infecção alimentar. Cozinhar completamente e usar produtos pasteurizados.</td></tr>
+<tr><td><b>Alimentos com risco de engasgo</b> (uvas inteiras, tomate-cereja inteiro, pipoca, castanhas inteiras, pedaços duros de maçã/cenoura, salsicha em rodelas, balas)</td><td>Formato, dureza ou tamanho podem obstruir as vias aéreas. Modificar corte e textura; castanhas só em pasta lisa fina, sem pedaços, quando apropriado.</td></tr>
+</tbody></table>
+<div class="callout">Não é necessário adiar a introdução de alimentos potencialmente alergênicos (como ovo bem cozido e amendoim em pasta lisa diluída) sem motivo. Introduza em forma segura e apropriada; se houver eczema grave, alergia conhecida ou reação prévia, converse com o pediatra antes. Nunca ofereça castanhas inteiras a crianças pequenas.</div>
+<details><summary>Receitas e materiais confiáveis em português</summary>
+<ul>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_resumidareimp.pdf" rel="noopener" target="_blank">Ministério da Saúde — Guia Alimentar para Crianças Brasileiras Menores de 2 anos (PDF)</a>: combinações, exemplos de pratos, texturas, cardápios e orientações de preparo.</li>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/aleitamento_materno_alimentacao_complementar_2edicao.pdf" rel="noopener" target="_blank">Ministério da Saúde — Receitas regionais para crianças de 6 a 24 meses (25 receitas no anexo do Caderno de Atenção Básica)</a>.</li>
+<li><a href="https://www.sbp.com.br/fileadmin/user_upload/24579c-GPA_-_Alim_Compl_p_Lactente_Saudavel.pdf" rel="noopener" target="_blank">Sociedade Brasileira de Pediatria — Guia Prático de Alimentação Complementar para Lactentes Saudáveis (PDF)</a>.</li>
+<li><a href="https://www.unicef.org/brazil/introducao-alimentar-dos-6-aos-12-meses" rel="noopener" target="_blank">UNICEF Brasil — Introdução alimentar dos 6 aos 12 meses</a>.</li>
+</ul></details>
+<p class="small">Base principal: Guia Alimentar para Crianças Brasileiras Menores de 2 anos (Ministério da Saúde); Caderneta da Criança; Guia Prático da SBP para alimentação complementar. As porções são pontos de partida e não metas rígidas.</p>
+<div class="footer"><span>Base: Ministério da Saúde — Guia Alimentar para menores de 2 anos</span><span>07 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">07 • Nutrição — 2 a 18 anos</div><h2>Porções e energia: referências por faixa etária</h2>
+<div class="callout blue"><b>Materiais práticos de alimentação:</b> consulte os guias oficiais para exemplos de preparo, variedade e organização das refeições. Use as porções apenas como referências gerais, não como metas rígidas; respeite a fome, a saciedade e a orientação pediátrica.</div>
+<ul>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/aleitamento_materno_alimentacao_complementar_2edicao.pdf" rel="noopener" target="_blank">Ministério da Saúde — Receitas Regionais para crianças de 6 a 24 meses</a> (25 receitas e orientações).</li>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_resumidareimp.pdf" rel="noopener" target="_blank"><b>Ministério da Saúde — Guia Alimentar resumido, edição atualizada de 2025 (PDF)</b></a> — versão resumida mais recente localizada na BVS.</li>
+</ul>
+<p>Para dar uma referência prática, a Sociedade Brasileira de Pediatria publicou um quadro educativo com necessidades energéticas médias e porções por grupo alimentar. Os números abaixo são <b>médias de planejamento</b>, não metas individuais. Crianças do mesmo sexo e idade podem ter necessidades diferentes.</p>
+<table><thead><tr><th>Faixa</th><th>Energia média de referência</th><th>Porções/dia: cereais e tubérculos</th><th>Verduras/legumes</th><th>Frutas</th><th>Leite e derivados</th><th>Carnes/ovos</th><th>Feijões</th></tr></thead><tbody>
+<tr><td>1–2 anos</td><td>950 kcal</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td>2–3 anos</td><td>1.100 kcal</td><td>5</td><td>3</td><td>3</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td>4–8 anos</td><td>1.500 kcal</td><td>4</td><td>3</td><td>3</td><td>3</td><td>1</td><td>1</td></tr>
+<tr><td>9–13 anos</td><td>2.000 kcal*</td><td>6</td><td>4</td><td>4</td><td>3</td><td>1</td><td>1</td></tr>
+<tr><td>14–18 anos</td><td>2.000–2.500 kcal*</td><td>6–8</td><td>4–6</td><td>4</td><td>3</td><td>1–2</td><td>1–2</td></tr>
+</tbody></table>
+<p class="small">*O quadro da SBP usa 2.000 kcal como referência para adolescentes do sexo masculino de 9–13 anos e meninas/adultos; 2.500 kcal para adolescentes do sexo masculino de 14–18 anos. A faixa 14–18 acima resume esses referenciais, não representa uma necessidade universal. O quadro é educativo e baseado em modelo alimentar de 2018; não é uma prescrição atual individualizada.</p>
+<h3>O que significa uma porção nesse quadro da SBP?</h3>
+<table><thead><tr><th>Grupo</th><th>Energia por porção no modelo SBP</th><th>Exemplos aproximados</th></tr></thead><tbody>
+<tr><td>Cereais, pães, massas, batata e mandioca</td><td>75 kcal (1–3 anos); 150 kcal (4 anos ou mais)</td><td>Porção pequena de arroz, pão, macarrão ou tubérculo; consultar equivalências do manual.</td></tr>
+<tr><td>Verduras e legumes</td><td>8 kcal (1–3 anos); 15 kcal (4 anos ou mais)</td><td>Porção pequena de hortaliças cozidas ou cruas adequadas à idade.</td></tr>
+<tr><td>Frutas</td><td>35 kcal</td><td>Uma porção pequena de fruta; variar tipos.</td></tr>
+<tr><td>Leite, queijo e iogurte</td><td>120 kcal</td><td>Equivalência depende do alimento e teor de gordura.</td></tr>
+<tr><td>Carnes e ovos</td><td>65 kcal (1–3 anos); 190 kcal (4 anos ou mais)</td><td>Porção varia conforme idade e alimento; alternar carnes, ovos e outras fontes proteicas.</td></tr>
+<tr><td>Feijões e oleaginosas</td><td>20 kcal (1–3 anos); 55 kcal (4 anos ou mais)</td><td>Feijão, lentilha, ervilha ou grão-de-bico; oleaginosas somente em forma segura para a idade.</td></tr>
+</tbody></table>
+<div class="callout">A tabela de porções não deve ser aplicada mecanicamente. O tamanho real depende do alimento e da preparação. O Ministério da Saúde recomenda, dos 2 aos 10 anos, feijão/leguminosas, frutas, verduras e legumes diariamente e evitar bebidas adoçadas e ultraprocessados. Antes dos 2 anos, não oferecer açúcar. Não usar porções de “açúcares e doces” do modelo antigo da SBP como recomendação de consumo.</div>
+<p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia/alimentacao-e-nutricao" rel="noopener" target="_blank">UNICEF Brasil — Miniaula com especialistas: alimentação complementar</a> — Especialista explica como apresentar os primeiros alimentos e apoiar a alimentação complementar.</p><details><summary>Como estimar calorias corretamente?</summary><p>Necessidades energéticas são estimadas a partir de idade, sexo, peso, estatura, crescimento e nível de atividade física; em algumas situações também entram condições clínicas. O valor deve ser individualizado pelo pediatra ou nutricionista usando curvas de crescimento e avaliação alimentar. Não é possível definir uma meta calórica correta sem esses dados, e contar calorias em casa geralmente não é necessário para crianças saudáveis.</p></details>
+<details><summary>Princípios para montar o dia alimentar</summary><ul><li>Refeições e lanches em horários previsíveis, respeitando fome e saciedade.</li><li>Água como bebida habitual; limitar bebidas açucaradas.</li><li>Feijão/leguminosas, frutas, verduras e legumes diariamente.</li><li>Priorizar alimentos in natura/minimamente processados e refeições em família.</li><li>Evitar usar comida como prêmio, castigo ou instrumento de controle corporal.</li></ul></details>
+<p class="small">Fontes: Sociedade Brasileira de Pediatria, Guia Prático de Alimentação da Criança de 0 a 5 anos (tabela de energia e porções); Ministério da Saúde, orientações de alimentação de 2 a 10 anos.</p>
+<div class="footer"><span>Referências de porção não substituem avaliação nutricional</span><span>08 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">08 • 0 a 12 meses</div><h2>Atividades com instruções práticas</h2>
+<div class="callout"><b>Brinquedos e materiais — 0 a 12 meses:</b> priorize rosto, voz, mãos, livros de pano e objetos grandes, laváveis, sem cordões ou partes destacáveis. Mordedores e chocalhos devem trazer indicação compatível com a idade (ex.: “0m+” ou a faixa indicada pelo fabricante), ser íntegros e ter certificação/selo Inmetro quando enquadrados como brinquedos regulados. Móbiles e objetos suspensos ficam fora do alcance; nada solto no berço. Para 6–12 meses, potes e blocos grandes só se forem grandes demais para caber totalmente na boca. A faixa etária do rótulo é o mínimo de segurança, não uma recomendação de estímulo obrigatório.</div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia/aprendizagem-precoce-e-cuidado-responsivo" rel="noopener" target="_blank">UNICEF Brasil — As crianças aprendem por meio das brincadeiras</a> — Vídeo em português sobre o papel da brincadeira no desenvolvimento e na aprendizagem.</p><details><summary>Fundamento científico das atividades e segurança — 0 a 12 meses</summary>
+<p><b>Fundamento das propostas: </b>No primeiro ano, a aprendizagem acontece sobretudo pela relação com o cuidador e pela exploração sensorial e motora. Olhar, vocalizar, alcançar, bater, transferir objetos e colocar/retirar são oportunidades de atenção compartilhada, coordenação olho-mão, percepção de causa e efeito e comunicação pré-verbal. A repetição não é falta de criatividade: ajuda o bebê a antecipar e reconhecer regularidades. O adulto acompanha o foco do bebê, nomeia o que acontece e espera a resposta, em interações recíprocas.</p><p><b>Como conduzir: </b>Faça períodos curtos, no chão e com o bebê acordado; ofereça um ou dois objetos por vez e observe sinais de interesse, cansaço ou desconforto. Brincar de bruços só quando estiver acordado e sob supervisão direta; para dormir, mantenha as recomendações de sono seguro. Não force posturas, alcance ou desempenho, nem use atividades como teste de marcos.</p><p><b>Seleção segura: </b>Nesta fase, qualquer objeto pode ser levado à boca. Escolha materiais grandes, laváveis, resistentes, sem partes destacáveis, cordões, ímãs ou pilhas-botão acessíveis. Inspecione rachaduras e costuras; mantenha móbiles e objetos suspensos fora do alcance e o berço sem brinquedos soltos. Supervisão próxima é indispensável.</p><p class="small">Referências: <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" rel="noopener" target="_blank">Harvard — interação responsiva</a>; <a href="https://publications.aap.org/pediatrics/article/142/3/e20182058/38649/The-Power-of-Play-A-Pediatric-Role-in-Enhancing" rel="noopener" target="_blank">AAP — The Power of Play</a>; <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/seguranca-dos-brinquedos/" rel="noopener" target="_blank">SBP — segurança dos brinquedos</a>; <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/o-que-a-portaria-inmetro-n-5632016-para-brinquedos-estabelece" rel="noopener" target="_blank">Inmetro — certificação de brinquedos</a>.</p></details>
+<div class="grid">
+<div class="card"><span class="tag">0–3 meses</span><h3>Rosto, voz e pausa</h3><p>Fique próximo, fale suavemente, espere a reação e responda aos sons ou movimentos. Faça por poucos minutos, seguindo sinais de interesse.</p><p class="small">Estimula interação, atenção compartilhada inicial e vínculo. Sem estímulo intenso ou luz direta.</p></div>
+<div class="card"><span class="tag">0–6 meses</span><h3>Tempo de bruços acordado</h3><p>Com o bebê acordado e sob supervisão direta, coloque-o de bruços por períodos curtos em superfície firme no chão. Posicione seu rosto ou brinquedo seguro à frente.</p><p class="small">Aumente gradualmente conforme tolerância. Para dormir: sempre de barriga para cima.</p></div>
+<div class="card"><span class="tag">3–6 meses</span><h3>Seguir com os olhos</h3><p>Movimente lentamente um objeto colorido e seguro de um lado ao outro, dentro do campo visual. Faça pausas; não force o seguimento.</p></div>
+<div class="card"><span class="tag">6–9 meses</span><h3>Cadê? Achou!</h3><p>Esconda parcialmente um brinquedo grande sob um pano leve e convide a procurar. Depois esconda por inteiro se a criança já compreende a brincadeira.</p></div>
+<div class="card"><span class="tag">6–12 meses</span><h3>Cesto de exploração</h3><p>Selecione poucos objetos grandes, laváveis, sem pontas, peças soltas ou risco de engasgo. Nomeie textura e forma enquanto a criança explora sentada e supervisionada.</p></div>
+<div class="card"><span class="tag">9–12 meses</span><h3>Colocar e retirar</h3><p>Ofereça pote largo e objetos grandes apropriados à idade. Demonstre colocar e retirar; permita repetição sem exigir acerto.</p></div>
+</div>
+<div class="callout">Nunca usar peças pequenas, ímãs, pilhas-botão, sacos plásticos, cordões, objetos quebráveis ou alimentos com risco de engasgo como brinquedos. Supervisão contínua.</div>
+<details><summary>Funções executivas: atividades guiadas (6–12 meses)</summary>
+<p>As funções executivas começam a se organizar muito cedo. Nesta fase, o adulto empresta sua regulação: oferece previsibilidade, repete, nomeia e acompanha o interesse do bebê. Faça por poucos minutos e interrompa quando houver cansaço ou desconforto.</p>
+<ul>
+<li><b>Cadê? Achou! (memória de trabalho):</b> esconda parcialmente um brinquedo grande sob um pano leve e convide o bebê a procurar; depois esconda por inteiro se já demonstrar interesse.</li>
+<li><b>Imitação em turnos (atenção e memória):</b> faça um gesto simples — bater palmas, acenar, tocar a cabeça —, pause e dê tempo para o bebê tentar. Imite também os sons e movimentos dele.</li>
+<li><b>Canções com gestos (sequência e controle):</b> cante uma música curta com dois gestos repetidos, como bater palmas e abrir/fechar as mãos. Faça pausas para antecipação.</li>
+<li><b>Construir e derrubar (causa e efeito):</b> empilhe 1–2 blocos grandes e seguros e permita que o bebê derrube; nomeie “em cima”, “caiu”, “de novo”.</li>
+<li><b>Nomear o foco do bebê (atenção conjunta e linguagem):</b> siga o olhar ou apontar, nomeie o objeto e espere. Não force contato visual nem transforme a brincadeira em exercício.</li>
+</ul></details>
+<div class="footer"><span>Brincadeiras curtas, repetíveis e responsivas</span><span>09 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">09 • 1 a 3 anos</div><h2>Autonomia, linguagem e exploração</h2>
+<div class="callout"><b>Brinquedos e materiais — 1 a 3 anos:</b> escolha brinquedos rotulados para a idade real da criança (por exemplo, “18m+” ou “2+”, conforme produto), como blocos grandes, encaixes grandes, bolas macias, livros resistentes e bonecos sem peças pequenas. Não usar conjuntos “3+” com menores de 3 anos. Evitar ímãs, pilhas-botão acessíveis, cordões longos, peças que se soltem e brinquedos com compartimentos fáceis de abrir. Verifique selo/registro Inmetro nos brinquedos abrangidos pela certificação compulsória.</div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia/miniaula-com-especialistas-desenvolvendo-os-cerebros-dos-bebes-por-meio-de-brincadeiras" rel="noopener" target="_blank">UNICEF Brasil — Miniaula: desenvolvendo os cérebros dos bebês por meio de brincadeiras</a> — Especialista explica como brincadeiras e interações apoiam o desenvolvimento cerebral.</p><details><summary>Fundamento científico das atividades e segurança — 1 a 3 anos</summary>
+<p><b>Fundamento das propostas: </b>Entre 1 e 3 anos, a criança aprende intensamente por imitação, exploração ativa, linguagem em situações reais e brincadeira simbólica emergente. Leitura dialogada, nomeação de emoções, pequenas tarefas domésticas e faz de conta criam ocasiões para ampliar vocabulário, sequenciar ações, compartilhar atenção e praticar autonomia. Classificar objetos pode introduzir comparação e categorias, desde que a regra seja concreta e apresentada pelo adulto.</p><p><b>Como conduzir: </b>Demonstre uma vez, use frases curtas e convide a criança a tentar. Ofereça escolhas limitadas e tarefas de poucos passos; aceite soluções diferentes e execução imperfeita. Jogos de parar/continuar ou imitar movimentos podem exercitar controle inibitório e memória de trabalho de modo lúdico, mas não devem virar treino repetitivo nem avaliação.</p><p><b>Seleção segura: </b>O risco de engasgo continua elevado: evite peças pequenas, bolas pequenas, componentes destacáveis e brinquedos com ímãs fortes ou pilhas-botão acessíveis. Respeite a idade mínima do rótulo; brinquedos 3+ não são adequados a menores de 3 anos. Verifique compartimentos, cordões e desgaste e mantenha materiais de irmãos mais velhos fora do alcance.</p><p class="small">Referências: <a href="https://publications.aap.org/pediatrics/article/142/3/e20182058/38649/The-Power-of-Play-A-Pediatric-Role-in-Enhancing" rel="noopener" target="_blank">AAP — The Power of Play</a>; <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" rel="noopener" target="_blank">Harvard — interação responsiva</a>; <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html" rel="noopener" target="_blank">CDC — riscos de engasgo</a>; <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/quais-sao-as-marcacoes-e-informacoes-obrigatorias-devem-constar-no-produto-e-na-embalagem-de-brinquedos" rel="noopener" target="_blank">Inmetro — faixa etária e advertências</a>.</p></details>
+<div class="grid">
+<div class="card"><h3>Leitura dialogada</h3><p>Leia um livro de imagens. Aponte, nomeie, faça pausas e convide a criança a completar sons, apontar ou contar o que vê. Não transforme em teste.</p></div>
+<div class="card"><h3>Classificar objetos</h3><p>Separe objetos grandes e seguros por cor, forma ou função. Primeiro modele; depois mude o critério: “Agora vamos juntar os que usamos para comer”.</p></div>
+<div class="card"><h3>Pequeno ajudante</h3><p>Convide a colocar guardanapos, guardar brinquedos ou levar roupa leve ao cesto. Divida a tarefa em passos e aceite execução imperfeita.</p></div>
+<div class="card"><h3>Brincadeira de imitação</h3><p>Finja cuidar de boneco, preparar refeição ou atender telefone de brinquedo. Siga a ideia da criança e acrescente palavras.</p></div>
+<div class="card"><h3>Bola rolada</h3><p>Sente-se frente a frente e role uma bola macia. Espere a devolução; varie distância conforme coordenação e interesse.</p></div>
+<div class="card"><h3>Nomear emoções</h3><p>Em momentos calmos, nomeie expressões e situações: “Você ficou frustrado porque a torre caiu”. Acolha e ajude a retomar.</p></div>
+</div>
+<details><summary>Como adaptar para a criança</summary><p>Reduza número de objetos, ruído e duração se houver sobrecarga; ofereça escolhas visuais ou gestuais; use interesses espontâneos; aceite comunicação por gestos, sinais ou recursos alternativos.</p></details>
+<details><summary>Funções executivas: atividades guiadas (18–36 meses)</summary>
+<ul>
+<li><b>Estátua e movimento (controle inibitório):</b> dance e pare a música para “congelar”. Comece com pausas curtas e demonstre junto; rir e errar faz parte.</li>
+<li><b>Siga o mestre (memória de trabalho):</b> faça uma sequência de dois movimentos — bater palmas e tocar os joelhos — e convide a criança a copiar.</li>
+<li><b>Separar e mudar a regra (flexibilidade):</b> classifique blocos grandes por cor; depois mude para tamanho. Mostre a nova regra e ajude sem corrigir excessivamente.</li>
+<li><b>Quebra-cabeça simples (planejamento):</b> ofereça encaixes grandes, pergunte “qual peça pode caber aqui?” e deixe experimentar.</li>
+<li><b>Faz de conta doméstico (sequência e linguagem):</b> brincar de preparar refeição com panelas e utensílios grandes, guardar brinquedos ou cuidar de boneca.</li>
+<li><b>Contar o que aconteceu (memória narrativa):</b> depois de um passeio, reconte em três passos: “primeiro…, depois…, por fim…”. Aceite gestos, palavras e desenhos.</li>
+</ul></details>
+<div class="footer"><span>Autonomia com apoio, sem cobrança de perfeição</span><span>10 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">10 • 3 a 6 anos</div><h2>Investigar, imaginar e pensar criticamente</h2>
+<div class="callout"><b>Brinquedos e materiais — 3 a 6 anos:</b> usar apenas jogos, fantasias, kits de construção e materiais com faixa etária compatível (ex.: “3+”, “4+” ou “5+” conforme complexidade e advertências). Peças pequenas deixam de ser automaticamente proibidas após os 3 anos, mas ainda exigem supervisão e armazenamento separado de irmãos menores. Tesouras sem ponta, tintas e massas devem ser apropriadas à faixa etária, não tóxicas e usadas conforme rótulo. Conferir selo/registro Inmetro nos brinquedos regulados.</div><p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia/aprendizagem-precoce-e-cuidado-responsivo" rel="noopener" target="_blank">UNICEF Brasil — Brincar, explorar e aprender</a> — Vídeo em português com exemplos de aprendizagem pela exploração e pela brincadeira; use como inspiração para pequenas investigações.</p><details><summary>Fundamento científico das atividades e segurança — 3 a 6 anos</summary>
+<p><b>Fundamento das propostas: </b>Na idade pré-escolar, faz de conta, histórias, construção e experiências simples favorecem linguagem narrativa, representação simbólica, curiosidade e resolução de problemas. Jogos com regras breves permitem praticar esperar, alternar turnos, lembrar instruções e mudar de estratégia — componentes das funções executivas que ainda estão em desenvolvimento. Perguntas abertas e previsão seguida de observação estimulam investigação inicial, não pensamento científico formal.</p><p><b>Como conduzir: </b>Parta da curiosidade da criança. Pergunte o que ela imagina que acontecerá, teste junto e converse sobre o resultado sem exigir uma resposta certa. Em construções, valorize planejar, experimentar e revisar. Mantenha brincadeira livre e movimento; não transforme cada atividade em aula, prova ou meta de desempenho.</p><p><b>Seleção segura: </b>Use tesouras sem ponta, tintas e massas rotuladas para a faixa etária e conforme instruções. Peças pequenas podem ser usadas apenas quando a criança já não as leva à boca e quando não houver crianças menores com acesso ao material; guarde-as imediatamente após a atividade. Em experiências, evite produtos químicos, fogo, tomadas, objetos cortantes e peças magnéticas pequenas.</p><p class="small">Referências: <a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" rel="noopener" target="_blank">Harvard — atividades para funções executivas</a>; <a href="https://publications.aap.org/pediatrics/article/142/3/e20182058/38649/The-Power-of-Play-A-Pediatric-Role-in-Enhancing" rel="noopener" target="_blank">AAP — The Power of Play</a>; <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/seguranca-dos-brinquedos/" rel="noopener" target="_blank">SBP — segurança dos brinquedos</a>; <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/o-que-a-portaria-inmetro-n-5632016-para-brinquedos-estabelece" rel="noopener" target="_blank">Inmetro — certificação de brinquedos</a>.</p></details>
+<div class="grid">
+<div class="card"><h3>O que sumiu?</h3><p>Disponha 3–5 objetos, nomeie-os, cubra com pano, retire um sem a criança ver e pergunte o que mudou. Aumente a dificuldade apenas se estiver divertido.</p><p class="small">Memória de trabalho e atenção; não é teste de inteligência.</p></div>
+<div class="card"><h3>Terra, mar e céu</h3><p>Defina três áreas no chão. Diga “terra”, “mar” ou “céu” e convide a ir ao local combinado. Depois altere as regras ou peça à criança que invente novas.</p><p class="small">Flexibilidade e controle inibitório, em forma de jogo.</p></div>
+<div class="card"><h3>Cadeia de sons</h3><p>Faça sequência curta de palmas, batidas leves ou sons vocais; a criança repete e acrescenta um. Comece com dois elementos e aumente gradualmente.</p></div>
+<div class="card"><h3>Experimento de sombras</h3><p>Com lanterna e objetos, observe como a sombra muda ao aproximar ou afastar a luz. Pergunte: “O que você acha que vai acontecer?” Testem a hipótese.</p></div>
+<div class="card"><h3>História com três objetos</h3><p>Escolham três objetos e inventem uma história. Pergunte “por que o personagem fez isso?” e “que outra solução existe?”.</p></div>
+<div class="card"><h3>Construção colaborativa</h3><p>Com blocos grandes ou papelão, planejem ponte ou abrigo. Testem estabilidade, identifiquem o que falhou e modifiquem juntos.</p></div>
+</div>
+<div class="callout">Pensamento crítico existe desde a exploração inicial: observar, estranhar, perguntar, prever, testar e explicar. A abstração e a avaliação de evidências ficam mais sofisticadas ao longo dos anos.</div>
+<details><summary>Funções executivas: atividades guiadas (3–5/6 anos)</summary>
+<ul>
+<li><b>Faz de conta com papéis (flexibilidade e inibição):</b> brincar de mercado, consultório ou viagem. Combinem papéis e duas regras simples; depois troquem os papéis.</li>
+<li><b>Planejar a brincadeira (planejamento):</b> antes de construir uma cabana, pergunte “o que precisamos?”; desenhem ou escolham materiais e comparem o plano com o resultado.</li>
+<li><b>História em turnos (memória de trabalho):</b> cada pessoa acrescenta uma frase mantendo personagens e acontecimentos. O adulto pode registrar em desenho.</li>
+<li><b>“O mestre mandou” (controle inibitório):</b> realizar ações apenas quando a frase começar por “o mestre mandou”. Comece com comandos simples e sem eliminar a criança por errar.</li>
+<li><b>Ritmo rápido/lento (atenção e autorregulação):</b> bater palmas ou caminhar conforme o ritmo; alternar rápido, lento e pausa.</li>
+<li><b>Investigar um problema (pensamento crítico):</b> “Como podemos fazer a ponte para o carrinho passar?”; testar materiais, observar o que falhou e tentar outra solução.</li>
+</ul></details>
+<div class="footer"><span>Brincar é oportunidade para pensar, não treino formal</span><span>11 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">11 • 6 a 12 anos</div><h2>Aprender a investigar e argumentar</h2>
+<div class="callout"><b>Materiais — 6 a 12 anos:</b> jogos de tabuleiro, kits científicos e construção devem respeitar a idade indicada (por exemplo, 6+, 8+ ou 10+ conforme complexidade e riscos). Em experiências, usar somente materiais domésticos seguros e instruções adequadas; nada de chama, eletricidade da rede, reagentes corrosivos ou misturas químicas improvisadas. Verificar integridade, instruções, advertências e certificação Inmetro quando o produto for brinquedo regulado.</div><p class="video-resource small"><a href="https://www.unesco.org/archives/multimedia/document-6652" rel="noopener" target="_blank">UNESCO — Líder Jovem STEM 2030: alfabetização midiática e educomunicação</a> — Vídeo em português para introduzir análise crítica da informação, comunicação e reflexão sobre mídias.</p><details><summary>Fundamento científico das atividades e segurança — 6 a 12 anos</summary>
+<p><b>Fundamento das propostas: </b>Nesta etapa, a criança pode sustentar projetos mais longos, comparar explicações e justificar conclusões com evidências. Leitura com perguntas sobre pistas do texto, experiências com previsão e registro, jogos estratégicos e projetos em etapas mobilizam memória de trabalho, planejamento, flexibilidade cognitiva e monitoramento do próprio raciocínio. Recuperar informações, espaçar revisões e receber feedback são estratégias de aprendizagem mais consistentes do que apenas reler ou copiar.</p><p><b>Como conduzir: </b>Ajude a formular uma pergunta investigável, separar fato de opinião, registrar dados e reconhecer limites da conclusão. Em pesquisas, compare autoria, data e evidências de fontes; não presuma que uma página ou vídeo é confiável por parecer profissional. Dê responsabilidade crescente, mantendo apoio para organizar etapas e lidar com frustração.</p><p><b>Seleção segura: </b>Kits científicos e jogos devem ser adequados à idade e usados conforme manual. Prefira experiências de baixo risco; não improvise misturas químicas nem use chama, rede elétrica, reagentes corrosivos ou ferramentas sem instrução e supervisão. Certificação de brinquedo não substitui normas específicas de equipamentos, materiais de laboratório ou proteção individual.</p><p class="small">Referências: <a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" rel="noopener" target="_blank">Harvard — atividades para funções executivas</a>; <a href="https://publications.aap.org/pediatrics/article/142/3/e20182058/38649/The-Power-of-Play-A-Pediatric-Role-in-Enhancing" rel="noopener" target="_blank">AAP — The Power of Play</a>; <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/o-que-a-portaria-inmetro-n-5632016-para-brinquedos-estabelece" rel="noopener" target="_blank">Inmetro — certificação de brinquedos</a>.</p></details>
+<div class="grid">
+<div class="card"><h3>Leitura e conversa</h3><p>Alternar leitura individual e compartilhada. Perguntar: “Qual é a ideia principal?”, “Que pista do texto apoia isso?” e “O que ficou sem resposta?”.</p></div>
+<div class="card"><h3>Matemática cotidiana</h3><p>Medir ingredientes, comparar preços por unidade, estimar tempo e planejar pequenas compras com orçamento limitado.</p></div>
+<div class="card"><h3>Ciência em casa</h3><p>Escolher pergunta observável, prever resultado, testar com segurança, registrar e comparar previsão com resultado.</p></div>
+<div class="card"><h3>Checar informação</h3><p>Comparar duas fontes adequadas à idade: quem publicou, quando, com que evidência e se outra fonte confiável confirma.</p></div>
+<div class="card"><h3>Projeto de 4 semanas</h3><p>Escolher tema de interesse, formular pergunta, planejar etapas, produzir algo e apresentar o que aprendeu e o que mudaria.</p></div>
+<div class="card"><h3>Jogos de estratégia</h3><p>Jogos de tabuleiro adequados à idade: verbalizar plano, antecipar jogadas, aceitar erro e analisar alternativas.</p></div>
+</div>
+<details><summary>Funções executivas: atividades guiadas (6–12 anos)</summary>
+<ul>
+<li><b>Jogos de estratégia:</b> dama, xadrez, batalha naval e jogos de cartas com regras. Depois, conversar sobre estratégia e mudança de plano.</li>
+<li><b>Receita com etapas:</b> ler instruções, separar ingredientes, estimar tempo, executar na ordem e conferir o resultado. Adulto assume tarefas com calor e facas.</li>
+<li><b>Projeto de construção:</b> planejar uma ponte ou torre com papel, blocos ou recicláveis; desenhar, testar estabilidade, registrar falhas e revisar.</li>
+<li><b>Memória de instruções:</b> dar uma sequência curta de duas ou três tarefas e pedir que a criança repita com suas palavras; ampliar gradualmente.</li>
+<li><b>Debate com evidências:</b> levantar hipóteses, procurar evidências em livros/fontes confiáveis e distinguir fato, opinião e dúvida.</li>
+<li><b>Organização semanal compartilhada:</b> usar calendário em papel para dividir um trabalho em etapas, estimar prazos e rever o que funcionou.</li>
+</ul></details>
+<div class="footer"><span>O adulto modela raciocínio e tolerância à dúvida</span><span>12 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">12 • 12 a 18 anos</div><h2>Autonomia intelectual e vida adulta</h2>
+<div class="callout"><b>Materiais — 12 a 18 anos:</b> jogos, kits de eletrônica, ferramentas manuais e materiais artísticos devem ser escolhidos segundo idade mínima, instruções, equipamento de proteção e supervisão proporcional ao risco. A certificação de brinquedo pelo Inmetro não substitui normas próprias de equipamentos elétricos, ferramentas ou produtos químicos. Não presumir que um produto é seguro apenas por ser anunciado como educativo.</div><p class="video-resource small"><a href="https://www.youtube.com/watch?v=1KbovoSsfFE" rel="noopener" target="_blank">Fundação Francisco Manuel dos Santos — O cérebro adolescente</a> — Conferência em português sobre desenvolvimento do córtex, planejamento, escolhas e influência dos pares na adolescência.</p><details><summary>Fundamento científico das atividades e segurança — 12 a 18 anos</summary>
+<p><b>Fundamento das propostas: </b>Na adolescência, funções executivas, identidade e capacidade de avaliar consequências continuam amadurecendo. Projetos de longo prazo, diário de decisões, orçamento e debate argumentativo oferecem prática contextualizada de planejamento, metacognição, análise de riscos e revisão de crenças. A autonomia se desenvolve gradualmente: decisões reais, consequências proporcionais e diálogo tendem a ser mais formativos do que controle excessivo ou tarefas artificiais.</p><p><b>Como conduzir: </b>Negocie objetivos e limites, peça que o adolescente explicite alternativas e critérios, e converse sobre o que faria mudar sua decisão. Em temas controversos, diferencie evidência, interpretação e opinião; incentive a consulta a fontes primárias e a consideração honesta de argumentos contrários. Preserve privacidade, escuta e espaço para escolhas compatíveis com a segurança.</p><p><b>Seleção segura: </b>Para eletrônica, ferramentas, esportes e projetos manuais, verifique instruções, tensão e alimentação elétrica, proteção ocular/manual e condições do ambiente. Não trate kits “educativos” como automaticamente seguros. O selo do Inmetro para brinquedos não certifica indistintamente ferramentas, equipamentos elétricos ou substâncias químicas; cada categoria pode ter requisitos próprios.</p><p class="small">Referências: <a href="https://developingchild.harvard.edu/key-concept/brain-architecture/" rel="noopener" target="_blank">Harvard — arquitetura cerebral</a>; <a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" rel="noopener" target="_blank">Harvard — atividades para funções executivas</a>; <a href="https://www.who.int/publications/i/item/97892400020986/" rel="noopener" target="_blank">OMS — desenvolvimento na primeira infância e cuidado responsivo</a>.</p></details>
+<div class="grid">
+<div class="card"><h3>Identidade e relações</h3><p>Conversas sem humilhação sobre pertencimento, amizades, limites, consentimento, respeito e saúde mental.</p></div>
+<div class="card"><h3>Pensamento crítico avançado</h3><p>Examinar pressupostos, diferenciar correlação e causalidade, avaliar incerteza, vieses, evidências e argumentos contrários.</p></div>
+<div class="card"><h3>Educação midiática</h3><p>Verificar autoria, contexto, edição de imagens, publicidade, algoritmos, desinformação e fontes primárias.</p></div>
+<div class="card"><h3>Competências práticas</h3><p>Planejar orçamento, cozinhar, cuidar da casa, usar transporte, marcar consultas e compreender documentos.</p></div>
+<div class="card"><h3>Projeto de vida</h3><p>Explorar interesses, profissões, formação, trabalho, voluntariado e metas revisáveis — sem impor trajetória.</p></div>
+<div class="card"><h3>Cidadania</h3><p>Debater direitos, instituições, sustentabilidade, participação comunitária e responsabilidade coletiva.</p></div>
+</div>
+<div class="callout">Na adolescência, a função parental migra gradualmente de direção para orientação: escuta, limites claros, confiança e responsabilidade compartilhada.</div>
+<details><summary>Funções executivas: atividades guiadas (12–18 anos)</summary>
+<ul>
+<li><b>Projeto de longo prazo:</b> definir objetivo, entregas intermediárias, cronograma, recursos e critérios de conclusão; rever o plano semanalmente.</li>
+<li><b>Diário de decisões:</b> registrar uma decisão, alternativas, evidências disponíveis, riscos e o que faria mudar de opinião.</li>
+<li><b>Debate argumentativo:</b> defender uma tese, apresentar evidências, identificar pressupostos e reconstruir com honestidade o argumento contrário.</li>
+<li><b>Orçamento realista:</b> planejar uma compra ou viagem com orçamento, comparação de preços, prioridades e margem para imprevistos.</li>
+<li><b>Estratégia de estudo:</b> dividir tarefas, praticar recuperação ativa, espaçar revisões, reduzir distrações e avaliar o que realmente foi aprendido.</li>
+<li><b>Reflexão pós-projeto:</b> identificar o que ajudou, o que atrapalhou e qual ajuste será testado no próximo ciclo.</li>
+</ul></details>
+<div class="footer"><span>Autonomia com rede de apoio</span><span>13 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">13 • Rotina e ambiente</div><h2>Uma estrutura simples que cabe na vida real</h2>
+<div class="callout"><b>Materiais para rotina e ambiente — pré-escolar e escolar:</b> livros, blocos, jogos, materiais artísticos e equipamentos de movimento devem trazer indicação etária compatível com a criança e suas advertências. Para brinquedos industrializados sujeitos à regulamentação, conferir Selo de Identificação da Conformidade e registro Inmetro; para bicicletas, patinetes, equipamentos elétricos e ferramentas, verificar também normas específicas do produto e equipamentos de proteção. A certificação de brinquedo não substitui supervisão, manutenção e ambiente seguro.</div>
+<p class="video-resource small"><a href="https://www.hu.usp.br/maternidade_posparto" rel="noopener" target="_blank">Hospital Universitário da USP — Pós-parto: vídeos educativos sobre cuidados com o recém-nascido e amamentação</a> — Série em português com vídeos de orientação prática para os cuidados cotidianos com o bebê.</p><details><summary>Fundamento científico das atividades e segurança — rotina e ambiente</summary>
+<p><b>Fundamento das propostas: </b>Rotinas previsíveis reduzem a necessidade de negociar cada transição e ajudam a criança a antecipar o que vem a seguir. Conversa durante cuidados, leitura compartilhada, brincadeira livre, movimento, contato com a natureza e participação em tarefas domésticas oferecem oportunidades cotidianas de linguagem, vínculo, autorregulação e autonomia. A rotina funciona como estrutura flexível, não como grade rígida nem como programa de estimulação permanente.</p><p><b>Como organizar: </b>Mantenha poucas âncoras consistentes — sono, refeições, higiene, brincadeira e convivência — e ajuste horários à idade, escola, saúde e sinais da criança. Deixe materiais seguros acessíveis, reduza excesso de estímulos e faça rodízio de brinquedos sem exigir compras. Reserve tempo sem atividade dirigida e proteja momentos de descanso e interação familiar.</p><p><b>Segurança do ambiente: </b>Fixe móveis que possam tombar, proteja tomadas e janelas, mantenha medicamentos, produtos de limpeza, ferramentas, pilhas e ímãs fora do alcance e organize áreas de movimento sem obstáculos perigosos. Para bicicletas, patinetes e esportes, use equipamento de proteção e confira manutenção. Selo de brinquedo não substitui instalação segura, supervisão nem avaliação de riscos domésticos.</p><p class="small">Referências: <a href="https://iris.who.int/bitstream/handle/10665/272603/9789241514064-eng.pdf" rel="noopener" target="_blank">OMS/UNICEF/Banco Mundial — Nurturing Care Framework</a>; <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" rel="noopener" target="_blank">Harvard — interação responsiva</a>; <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/seguranca-dos-brinquedos/" rel="noopener" target="_blank">SBP — segurança dos brinquedos</a>; <a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2022/dezembro/cobertura-do-nariz-e-ou-boca-pode-causar-sufocacao-conheca-medidas-para-prevenir-acidentes-com-criancas" rel="noopener" target="_blank">Ministério da Saúde — prevenção de sufocação</a>.</p></details>
+<div class="grid">
+<div class="card"><h3>Âncoras diárias</h3><ul><li>Conversar durante cuidados e refeições.</li><li>Brincar e movimentar-se de acordo com a idade.</li><li>Compartilhar livros, histórias ou música.</li><li>Oferecer tempo livre sem direção adulta.</li><li>Incluir uma pequena tarefa doméstica quando apropriado.</li></ul></div>
+<div class="card"><h3>Ao longo da semana</h3><ul><li>Contato com natureza e espaços abertos.</li><li>Arte, construção, faz de conta ou jogo.</li><li>Convivência com pessoas de confiança.</li><li>Preparar alimentos juntos, com segurança.</li><li>Rever compromissos de saúde e vacinação.</li></ul></div>
+</div>
+<details><summary>Exemplo de sequência flexível para pré-escolar</summary><p>Despertar e higiene → refeição → brincadeira livre/movimento → leitura ou conversa → almoço e descanso → atividade escolhida → espaço externo/natureza → tarefa doméstica simples → refeição e rotina de sono.</p><p>Não é uma grade horária. Ajuste a sono, escola, trabalho, clima, saúde e sinais da criança.</p></details>
+<details><summary>Ambiente que favorece autonomia</summary><p>Materiais acessíveis e seguros, poucos brinquedos disponíveis por vez, livros ao alcance, espaço para movimento, local de descanso e rotinas previsíveis. Rodízio de materiais evita excesso sem exigir compras frequentes.</p></details>
+<div class="footer"><span>Previsibilidade sem rigidez</span><span>14 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">14 • Segurança e prevenção</div><h2>Checklist por toda a infância</h2>
+<div class="callout danger"><b>Importante — distinguir sólidos de líquidos:</b> o manual de desengasgo por corpo estranho (5 golpes nas costas + 5 compressões torácicas em menores de 1 ano) não deve ser aplicado automaticamente a tosse/engasgo com leite, saliva ou outro líquido. A SBP publicou orientação específica em 2025: posicionar sentado/semissentado, retirar apenas excesso visível e observar; sintomas persistentes, dificuldade respiratória ou alteração de cor exigem atendimento de emergência. Perda de consciência ou parada respiratória requer acionamento do SAMU 192 e RCP conforme treinamento. Leia o <a href="https://www.sbp.com.br/sbp-alerta-para-erros-em-orientacoes-de-primeiros-socorros-em-casos-de-engasgo-infantil-2/" rel="noopener" target="_blank">SBP 2025 — orientação sobre engasgo por líquidos e por sólidos (página oficial)</a><p><strong>Vídeo ilustrativo — obstrução por alimento ou objeto (não é orientação para engasgo por líquidos): </strong><a href="https://www.youtube.com/watch?v=HBKRny2tAus" rel="noopener" target="_blank">Hospital Moinhos de Vento — como reconhecer e agir no engasgo de um bebê</a></p><p class="small">Atenção: o vídeo demonstra manobras para obstrução por corpo estranho/sólidos. Não o utilize para decidir a conduta em episódios de tosse ou engasgo com leite, saliva ou outros líquidos; nesses casos, siga a orientação específica da SBP no link acima. Em emergência, ligue 192.</p></div>
+<div class="grid">
+<div class="card"><h3>Casa e brincadeira</h3><ul><li>Prevenir quedas, queimaduras, afogamento e intoxicações.</li><li>Guardar medicamentos e produtos químicos trancados.</li><li>Peças pequenas, ímãs e pilhas-botão fora do alcance.</li><li>Supervisionar água, altura e brincadeiras com risco.</li></ul></div>
+<div class="card"><h3>Transporte e ambiente</h3><ul><li>Usar dispositivo de retenção adequado à idade, peso e altura.</li><li>Capacete adequado em bicicleta e similares.</li><li>Proteção solar e hidratação.</li><li>Ambiente livre de fumaça e exposição a violência.</li></ul></div>
+<div class="card"><h3>Saúde preventiva</h3><ul><li>Consultas de puericultura e acompanhamento de crescimento.</li><li>Saúde bucal desde a erupção do primeiro dente.</li><li>Observar visão, audição, fala e desenvolvimento.</li><li>Vacinas e doses de campanha conforme orientação oficial.</li></ul></div>
+<div class="card"><h3>Telas e mídia</h3><ul><li>Evitar telas para menores de 2 anos, salvo videochamadas.</li><li>Dos 2 aos 5 anos, limitar e acompanhar conteúdo de qualidade.</li><li>Proteger sono, movimento, brincadeira e convivência.</li><li>Na adolescência, pactuar limites, privacidade e segurança digital.</li></ul></div>
+</div>
+<p class="small">Para recomendações específicas de cadeirinhas, saúde bucal e tempo de tela, consulte as referências oficiais ao final e o pediatra.</p>
+<h3>Prevenção de engasgos e aspiração</h3>
+<ul>
+<li>Refeições sempre com a criança <b>sentada, ereta e desperta</b>, em ambiente calmo; adulto ao alcance do braço e observando continuamente.</li>
+<li>Não oferecer comida enquanto anda, corre, brinca, chora, ri ou está deitada; evitar comer no carro em movimento.</li>
+<li>Adaptar corte e textura à fase de desenvolvimento e à habilidade de mastigar. Uvas e tomates-cereja devem ser cortados longitudinalmente em quartos; salsichas em tiras longitudinais finas, nunca em rodelas. Retirar caroços e espinhas.</li>
+<li>Evitar pipoca, amendoim e outras castanhas inteiras, nozes, sementes duras, balas duras e pedaços duros de cenoura/maçã crua em crianças pequenas. A SBP recomenda não oferecer alimentos duros e crocantes, como pipoca, doces duros e amendoim, antes de pelo menos 4 anos.</li>
+<li>Oferecer porções pequenas, sem apressar nem colocar comida à força. Incentivar mastigação; não colocar alimento na boca quando a criança não está pronta.</li>
+<li>Manter fora do alcance moedas, tampas, pilhas-botão, ímãs, peças pequenas, balões e brinquedos inadequados à idade. Verificar também o que irmãos mais velhos deixam ao alcance.</li>
+</ul>
+<details><summary>Engasgo: reconhecer e agir com segurança</summary>
+<p><b>Reflexo de gag/ânsia não é necessariamente obstrução.</b> Se a criança tosse com força, chora ou consegue emitir sons e respirar, incentive a tosse e observe de perto; não faça manobras de desobstrução enquanto a tosse for eficaz.</p>
+<p><b>Obstrução grave:</b> tosse silenciosa ou ineficaz, incapacidade de chorar/falar, dificuldade intensa ou ausência de respiração, coloração azulada ou perda de consciência. Peça ajuda e acione o SAMU (192).</p>
+<ul>
+<li><b>Bebê menor de 1 ano, consciente e com obstrução grave:</b> alternar 5 golpes nas costas entre as escápulas, com a cabeça mais baixa que o tórax, e 5 compressões torácicas com dois dedos no centro do peito, logo abaixo da linha dos mamilos. Repetir até desobstruir ou perder a consciência.</li>
+<li><b>Criança acima de 1 ano, consciente e com obstrução grave:</b> aplicar a sequência de primeiros socorros apropriada à idade, incluindo golpes nas costas e compressões abdominais, conforme treinamento atualizado.</li>
+<li><b>Se perder a consciência:</b> colocar em superfície firme, chamar o 192 no viva-voz e iniciar RCP conforme treinamento/orientação do atendente. Retirar da boca somente objeto claramente visível; nunca fazer varredura às cegas com os dedos.</li>
+</ul>
+<div class="callout danger"><b>Não fazer:</b> não sacudir o bebê, não pendurá-lo pelos pés, não oferecer água ou comida, não introduzir os dedos às cegas e não fazer compressões abdominais em menores de 1 ano.</div>
+<p class="small">Esta síntese não substitui treinamento presencial de primeiros socorros pediátricos. Recomenda-se que os cuidadores façam curso prático de RCP e desengasgo infantil.</p>
+</details>
+<h3 class="manual-first-aid-title">Manual visual de desengasgo — consulte e pratique antes de uma emergência</h3>
+<div class="callout danger"><b>Emergência:</b> se a criança não consegue respirar, tossir ou emitir sons, peça para alguém ligar imediatamente para o SAMU (192) e iniciar as manobras adequadas à idade. Se estiver sozinho com um bebê ou criança que perde a consciência, ligue no viva-voz e siga as instruções do atendente. Não espere terminar de assistir a um vídeo para agir.</div>
+<div class="grid three">
+<div class="card phase">
+<span class="tag">Menor de 1 ano</span>
+<h3>1. Cinco golpes nas costas</h3>
+<p>Com o bebê de bruços sobre o antebraço, cabeça apoiada e mais baixa que o tórax, aplique até 5 golpes firmes entre as escápulas com a base da mão.</p>
+<p class="small">Sustente cabeça e mandíbula; não comprima a garganta.</p>
+</div>
+<div class="card phase">
+<span class="tag">Menor de 1 ano</span>
+<h3>2. Cinco compressões torácicas</h3>
+<p>Vire o bebê de barriga para cima, mantendo a cabeça mais baixa que o tórax. Com dois dedos, faça até 5 compressões no centro do peito, logo abaixo da linha dos mamilos.</p>
+<p class="small">Alterne os dois passos até o objeto sair ou o bebê ficar inconsciente.</p>
+</div>
+<div class="card phase">
+<span class="tag">A partir de 1 ano</span>
+<h3>3. Criança maior</h3>
+<p>Se a tosse for ineficaz, alterne até 5 golpes nas costas com até 5 compressões abdominais (Heimlich), posicionadas acima do umbigo e abaixo do osso do peito.</p>
+<p class="small">A técnica depende do tamanho e da idade; faça treinamento presencial.</p>
+</div>
+</div>
+<div class="card">
+<h3>Se a criança perder a consciência</h3>
+<ol>
+<li>Deite-a cuidadosamente em uma superfície firme e plana.</li>
+<li>Acione o SAMU (192), preferencialmente no viva-voz, ou peça a outra pessoa para ligar.</li>
+<li>Inicie RCP conforme seu treinamento e as orientações do atendente. Se souber, comece pelas compressões torácicas.</li>
+<li>Ao abrir a boca para ventilar, retire somente um objeto que esteja claramente visível e facilmente alcançável. Nunca faça varredura às cegas com os dedos.</li>
+</ol>
+<p class="small">Após um episódio de obstrução grave, procure avaliação médica mesmo que o objeto tenha sido expelido e a criança pareça bem.</p>
+</div>
+<div class="callout"><b>Não confundir:</b> se a criança tosse com força, chora ou consegue emitir sons e respirar, incentive a tosse e observe continuamente. Não aplique golpes ou compressões enquanto a tosse for eficaz. Não ofereça água, comida ou medicamentos; não sacuda, não pendure pelos pés e não tente retirar o objeto às cegas. Em menores de 1 ano, nunca faça compressões abdominais.</div>
+<h3>Vídeos e materiais ilustrados para estudar com antecedência</h3>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=NRBK74-P6JU" rel="noopener" target="_blank"><b>Ministério da Saúde / SAMU 192 — O que fazer em caso de engasgo em bebê?</b></a> Vídeo em português, com demonstração de 5 golpes nas costas e 5 compressões torácicas.</li>
+<li><a href="https://www.youtube.com/watch?v=gwAgRYYw1n8" rel="noopener" target="_blank"><b>Ministério da Saúde / SAMU 192 — Engasgo em crianças</b></a> Demonstração voltada a crianças maiores de 1 ano.</li>
+<li><a href="https://d1xe7tfg0uwul9.cloudfront.net/aborlccf.org.br/wp-content/uploads/2025/11/21211355/Nota-Tecnica_engasgo_material-ilustrado_V3.pdf" rel="noopener" target="_blank"><b>ABORL-CCF / AMB — Nota técnica ilustrada sobre engasgo</b></a> Material com imagens passo a passo e distinção entre bebês e crianças.</li>
+<li><a href="https://prefeitura.sp.gov.br/documents/d/saude/manual_primeiros_socorros_para_leigos-pdf#page=22" rel="noopener" target="_blank"><b>Prefeitura de São Paulo — Manual de primeiros socorros para leigos</b></a> Consulte a página sobre engasgo em bebê e criança.</li>
+<li><a href="https://www.sbp.com.br/sbp-alerta-para-erros-em-orientacoes-de-primeiros-socorros-em-casos-de-engasgo-infantil-2/" rel="noopener" target="_blank"><b>Sociedade Brasileira de Pediatria — alerta sobre erros nas orientações</b></a> Reforça a diferença entre menores e maiores de 1 ano.</li>
+<li><a href="https://www.youtube.com/watch?v=ShaNuST_58A" rel="noopener" target="_blank"><b>American Red Cross — demonstração de engasgo em bebê</b></a> Vídeo em inglês; útil como demonstração visual complementar.</li>
+</ul>
+<div class="callout blue"><b>Recomendação prática para a família:</b> assistam juntos aos vídeos do Ministério da Saúde, leiam o material ilustrado e façam um curso presencial de primeiros socorros pediátricos com prática em manequim. Treinar em boneco é mais seguro e eficaz do que tentar aprender a técnica pela primeira vez durante uma emergência. Salvem o número 192 nos celulares e deixem o material acessível aos cuidadores.</div>
+<div class="footer"><span>Prevenção é parte do planejamento, não apêndice</span><span>15 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">15 • Acompanhamento</div><h2>Observar progresso sem transformar em avaliação</h2>
+<div class="grid">
+<div class="card"><h3>Registro mensal breve</h3><ul><li>O que despertou interesse?</li><li>Que nova habilidade apareceu espontaneamente?</li><li>Como comunica desejos e desconfortos?</li><li>Quais atividades geraram prazer ou frustração?</li><li>Que adaptação tornou a experiência melhor?</li></ul></div>
+<div class="card"><h3>Quando buscar orientação</h3><p>Se houver perda de habilidades, preocupação persistente, dificuldade importante de comunicação, audição, visão, movimento, alimentação, sono ou interação, converse com pediatra/UBS. Não espere a próxima faixa etária.</p></div>
+</div>
+<div class="callout">Marcos do desenvolvimento ajudam a vigilância, mas não diagnosticam isoladamente. A criança deve ser entendida em seu contexto e, quando necessário, avaliada por profissionais.</div>
+<p class="video-resource small"><a href="https://www.unicef.org/brazil/central-da-primeira-infancia" rel="noopener" target="_blank">UNICEF Brasil — Central da Primeira Infância: vídeos com especialistas</a> — Miniaulas em português sobre desenvolvimento, começo da vida, brincadeiras e necessidades da criança.</p><details><summary>Como adaptar atividades a diferenças individuais</summary><p>Reduzir estímulos, simplificar etapas, oferecer pausas, antecipar transições, usar comunicação visual/gestual, respeitar interesses intensos e permitir diferentes formas de participação. Neurodivergência não é falha a ser corrigida; o objetivo é acesso, bem-estar e desenvolvimento possível.</p></details>
+<div class="footer"><span>Registrar para compreender, não para ranquear</span><span>16 / 18</span></div></section>
+<section class="slide">
+<div class="kicker">16 • Evidências e limites</div><h2>O que sabemos — e o que não devemos prometer</h2><div class="callout"><b>Brinquedos não são “intervenções de inteligência”:</b> a SBP ressalta que nenhum brinquedo é necessário ou suficiente para garantir desenvolvimento ideal. O valor está na oportunidade de explorar, brincar e interagir com cuidadores; segurança, adequação etária, acessibilidade e interesse da criança importam mais que marca, preço ou promessa comercial.</div>
+<p class="small">Fonte: <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/seguranca-dos-brinquedos/" rel="noopener" target="_blank">SBP — Segurança dos brinquedos</a>.</p>
+<h3>Por que as recomendações mudam conforme a idade?</h3>
+<ul>
+<li><b>0–2 anos:</b> cuidado responsivo, sono, nutrição, linguagem cotidiana, movimento livre e exploração segura são alicerces; o adulto organiza o ambiente e responde aos sinais.</li>
+<li><b>2–6 anos:</b> faz de conta, conversas, histórias, jogos de regras simples e tarefas compartilhadas oferecem prática contextualizada de linguagem, autorregulação e convivência.</li>
+<li><b>6–12 anos:</b> projetos, jogos estratégicos, leitura, investigação e responsabilidades domésticas ampliam planejamento, conhecimento, cooperação e pensamento baseado em evidências.</li>
+<li><b>12–18 anos:</b> autonomia progressiva, debate, projetos de longo prazo, educação midiática, orçamento e decisões reais permitem praticar julgamento, responsabilidade e revisão de escolhas, com vínculo e limites consistentes.</li>
+</ul>
+<p>Essas são justificativas de plausibilidade e alinhamento com a literatura do desenvolvimento, não provas de que cada atividade específica cause ganho mensurável. A resposta depende de frequência, qualidade da interação, contexto, saúde, temperamento e oportunidades; não há brinquedo ou método que garanta inteligência superior.</p>
+<p class="small">Bases: <a href="https://www.who.int/publications/i/item/9789241514064" rel="noopener" target="_blank">OMS — Nurturing Care Framework</a>; <a href="https://developingchild.harvard.edu/key-concept/brain-architecture/" rel="noopener" target="_blank">Harvard — arquitetura cerebral</a>; <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" rel="noopener" target="_blank">Harvard — interação responsiva</a>; <a href="https://publications.aap.org/pediatrics/article/142/3/e20182058/38649/The-Power-of-Play-A-Pediatric-Role-in-Enhancing" rel="noopener" target="_blank">AAP — poder do brincar</a>.</p>
+<table><thead><tr><th>Prática/área</th><th>Leitura responsável da evidência</th></tr></thead><tbody>
+<tr><td>Cuidado responsivo</td><td>Recomendação central em diretrizes internacionais de cuidado e desenvolvimento; envolve saúde, nutrição, segurança e aprendizagem.</td></tr>
+<tr><td>Leitura compartilhada</td><td>Meta-análise de 19 ensaios randomizados (N=2.594) encontrou benefícios de linguagem; magnitude depende da intervenção e contexto.</td></tr>
+<tr><td>Montessori</td><td>Revisão sistemática de 32 estudos encontrou efeitos médios favoráveis em alguns resultados; qualidade e heterogeneidade variam.</td></tr>
+<tr><td>Jogos e funções executivas</td><td>Jogos podem oferecer oportunidades de praticar memória, inibição e flexibilidade; não se deve prometer transferência ampla e duradoura.</td></tr>
+<tr><td>Natureza e música</td><td>Achados promissores em alguns desfechos, com limites metodológicos; não são fórmulas universais.</td></tr>
+</tbody></table>
+<div class="callout">Evidência sobre uma intervenção não prova que toda atividade semelhante funcione. A seleção de brincadeiras deste guia é uma proposta pedagógica informada por desenvolvimento infantil, não prescrição clínica nem programa de maximização de QI.</div>
+<div class="footer"><span>Separar recomendação, associação e causalidade</span><span>17 / 18</span></div><p class="video-resource small"><a href="https://ncpi.org.br/publicacao/conceitos-basicos-sobre-o-desenvolvimento-infantil/" rel="noopener" target="_blank">NCPI — Conceitos básicos sobre o desenvolvimento infantil</a> — Vídeos traduzidos sobre como experiências e interações apoiam competências e desenvolvimento; sem prometer ganhos de QI.</p></section>
+<section class="slide">
+<div class="kicker">17 • Fontes, manuais e links</div><h2>Biblioteca de referência</h2>
+<p class="video-resource small"><a href="https://www.unesco.org/pt/articles/desenvolver-o-pensamento-critico-contra-noticias-falsas" rel="noopener" target="_blank">UNESCO — Desenvolver o pensamento crítico contra notícias falsas</a> — Material em português sobre checagem de fontes, pensamento crítico e desinformação.</p><details open=""><summary>Puerpério, saúde do bebê, choro, massagem e pele</summary><ul>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_pre_natal_profissionais_saude_1ed.pdf" rel="noopener" target="_blank">Ministério da Saúde — Guia de Pré-Natal para Profissionais (apoio do parceiro)</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf" rel="noopener" target="_blank">Caderneta Brasileira da Gestante — organização do pós-parto</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao-pos-parto" rel="noopener" target="_blank">Ministério da Saúde — depressão pós-parto</a></li>
+<li><a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" rel="noopener" target="_blank">NHS — choro e formas de acalmar</a></li>
+<li><a href="https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-To-Your-Babys-Cries.aspx" rel="noopener" target="_blank">AAP — interpretar sinais e responder ao choro</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab156/" rel="noopener" target="_blank">OMS 2025 — recomendação e nível de evidência para massagem neonatal</a></li>
+<li><a href="https://www.sbp.com.br/fileadmin/user_upload/24424g-GPA_ISBN_-_Cuidado_Pele_e_Anexos_do_RN.pdf" rel="noopener" target="_blank">SBP — cuidado da pele e anexos do recém-nascido</a></li>
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/primeira-infancia/banho-do-bebe/" rel="noopener" target="_blank">SBP — banho do bebê</a></li>
+</ul></details>
+<details><summary>Prevenção de engasgos, cortes e aspiração de líquidos</summary><ul>
+<li><a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html" rel="noopener" target="_blank">CDC — choking hazards</a></li>
+<li><a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html" rel="noopener" target="_blank">CDC — preparo e textura dos alimentos</a></li>
+<li><a href="https://www.sbp.com.br/obstrucao-de-vias-aereas-por-corpo-estranho-e-engasgo-por-liquidos-o-que-fazer-2/" rel="noopener" target="_blank">SBP 2025 — guia prático: obstrução por corpo estranho e engasgo por líquidos (página oficial)</a></li>
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/aspiracao-de-corpo-estranho/" rel="noopener" target="_blank">SBP — aspiração de corpo estranho</a></li>
+
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/aleitamento_materno_alimentacao_complementar_2edicao.pdf" rel="noopener" target="_blank">Ministério da Saúde — Receitas Regionais para 6–24 meses</a></li>
+</ul></details>
+<details><summary>Vacinação, epidemiologia e brinquedos</summary><ul>
+<li><a href="https://www.gov.br/saude/pt-br/vacinacao/informes-tecnicos/estrategia-de-vacinacao-contra-o-virus-sincicial-respiratorio-em-gestantes" rel="noopener" target="_blank">Ministério da Saúde — VSR, dados de 2024/2025</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2026/junho/ministerio-da-saude-inicia-aplicacao-da-vacina-pneumo-20-em-todo-o-pais/" rel="noopener" target="_blank">Ministério da Saúde — meningite pneumocócica 2023–2025</a></li>
+<li><a href="https://www.sbim.org.br/calendario-de-vacinacao/calendarios-sbim" rel="noopener" target="_blank">SBIm — Calendário da Criança 2026/2027 (PNI e rede privada)</a></li>
+<li><a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/o-que-a-portaria-inmetro-n-5632016-para-brinquedos-estabelece" rel="noopener" target="_blank">Inmetro — certificação compulsória de brinquedos</a></li>
+<li><a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/brinquedos/quais-sao-as-marcacoes-e-informacoes-obrigatorias-devem-constar-no-produto-e-na-embalagem-de-brinquedos" rel="noopener" target="_blank">Inmetro — faixa etária e avisos obrigatórios</a></li>
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/seguranca-dos-brinquedos/" rel="noopener" target="_blank">SBP — segurança dos brinquedos</a></li>
+</ul></details>
+<p class="small">Prioridade para documentos públicos e materiais em português. Abra os tópicos para acessar os manuais e estudos de base.</p>
+<details open=""><summary>Saúde, vacinação e nutrição — Brasil</summary><ul>
+<li><a href="https://www.gov.br/saude/pt-br/vacinacao/calendario" rel="noopener" target="_blank">Calendário Nacional de Vacinação — Ministério da Saúde (2026)</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf" rel="noopener" target="_blank">Instrução Normativa do Calendário 2026 (PDF)</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta" rel="noopener" target="_blank">Caderneta da Criança</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/alimentacao-saudavel" rel="noopener" target="_blank">Alimentação saudável — Ministério da Saúde</a></li>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_resumidareimp.pdf" rel="noopener" target="_blank">Guia Alimentar resumido — açúcar, sal e preparo das refeições (PDF)</a></li>
+<li><a href="https://ncbi.nlm.nih.gov/sites/books/NBK596423/" rel="noopener" target="_blank">OMS — Guideline: complementary feeding of infants and young children 6–23 months</a></li>
+<li><a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_menores_2anos.pdf" rel="noopener" target="_blank">Guia Alimentar para Crianças Brasileiras Menores de 2 anos (PDF)</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aleitamento-materno" rel="noopener" target="_blank">Aleitamento materno — Ministério da Saúde</a></li>
+</ul></details>
+<details><summary>Desenvolvimento, educação e cuidado</summary><ul>
+<li><a href="https://www.who.int/publications/i/item/9789241514064" rel="noopener" target="_blank">OMS/UNICEF/Banco Mundial — Nurturing Care Framework</a></li>
+<li><a href="https://www.who.int/publications/i/item/97892400020986/" rel="noopener" target="_blank">OMS — Improving Early Childhood Development (2020)</a></li>
+<li><a href="https://www.fmcsv.org.br/" rel="noopener" target="_blank">Fundação Maria Cecilia Souto Vidigal — primeira infância e publicações</a></li>
+<li><a href="https://portal.ufcg.edu.br/" rel="noopener" target="_blank">UFCG — portal institucional e materiais de desenvolvimento infantil</a></li>
+<li><a href="https://doi.org/10.11606/9788589734394" rel="noopener" target="_blank">USP (2025) — O Poder do Lúdico no Desenvolvimento Infantil</a></li>
+</ul></details>
+<details><summary>Estudos científicos citados</summary><ul>
+<li>Dowdall et al. — revisão sistemática e meta-análise de leitura compartilhada, 19 RCTs, N=2.594. <a href="https://doi.org/10.1111/cdev.13225" rel="noopener" target="_blank">DOI: 10.1111/cdev.13225</a>.</li>
+<li>Randolph et al. (2023) — revisão sistemática de educação Montessori, 32 estudos. <a href="https://doi.org/10.1002/cl2.1330" rel="noopener" target="_blank">DOI: 10.1002/cl2.1330</a>.</li>
+<li>Yousafzai et al. (2014) — ensaio de estimulação responsiva em contexto específico no Paquistão. <a href="https://doi.org/10.1016/S0140-6736(14)60482-3" rel="noopener" target="_blank">DOI: 10.1016/S0140-6736(14)60482-3</a>.</li>
+</ul></details>
+<div class="callout">Revisão do arquivo: conferir calendário vacinal e orientações de saúde pelo menos uma vez ao ano e sempre antes de uma decisão clínica. O conteúdo organiza o planejamento familiar; não substitui pediatra, nutricionista ou equipe da UBS.</div>
+<details><summary>Segurança do sono e prevenção de engasgos</summary>
+<ul>
+<li><a href="https://www.sbp.com.br/bebe-deve-dormir-de-barriga-para-cima-ou-de-lado-pediatras-reforcam-recomendacoes-para-o-sono-seguro/" rel="noopener" target="_blank">SBP — sono seguro: posição, berço e ambiente</a></li>
+<li><a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2022/dezembro/cobertura-do-nariz-e-ou-boca-pode-causar-sufocacao-conheca-medidas-para-prevenir-acidentes-com-criancas" rel="noopener" target="_blank">Ministério da Saúde — prevenção de sufocação</a></li>
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/aspiracao-de-corpo-estranho/" rel="noopener" target="_blank">SBP — aspiração de corpo estranho e prevenção de engasgos</a></li>
+<li><a href="https://www.sbp.com.br/obstrucao-de-vias-aereas-por-corpo-estranho-e-engasgo-por-liquidos-o-que-fazer-2/" rel="noopener" target="_blank">SBP 2025 — guia prático: obstrução por corpo estranho e engasgo por líquidos (página oficial)</a></li>
+</ul></details>
+<details><summary>Desenvolvimento das funções executivas — material de Harvard</summary>
+<p>As atividades por idade foram adaptadas do guia <i>Enhancing and Practicing Executive Function Skills with Children from Infancy to Adolescence</i>, do Center on the Developing Child, Harvard University. O próprio guia ressalta que nem todas as atividades foram testadas individualmente em estudos de eficácia; são oportunidades de prática, não tratamento nem treino para aumentar QI.</p>
+<a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" rel="noopener" target="_blank">Harvard — Executive Function Activities Guide</a>
+</details>
+<div class="footer"><span>Fontes principais e caminhos para aprofundamento</span><span>18 / 18</span></div></section>
 </main>
+<nav aria-label="Navegação" class="controls"><button aria-label="Slide anterior" id="prev">←</button><span id="count">1 / 18</span><button aria-label="Próximo slide" id="next">→</button><button id="print" title="Imprimir ou salvar em PDF">⎙</button></nav>
+
 <script>
-(async()=>{
-  const pieces=[];
-  for(let i=1;i<=7;i++){
-    const name=String(i).padStart(2,"0");
-    const response=await fetch("assets/source-"+name+".b64");
-    if(!response.ok) throw new Error("Não foi possível carregar a parte "+name+".");
-    pieces.push((await response.text()).trim());
-  }
-  const binary=atob(pieces.join(""));
-  const bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-  if(!("DecompressionStream" in window)) throw new Error("Este navegador não oferece suporte à descompactação necessária.");
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const originalHtml=await new Response(stream).text();
-  if(!originalHtml.startsWith("<!DOCTYPE html>")) throw new Error("A validação do documento falhou.");
-  document.open();
-  document.write(originalHtml);
-  document.close();
-})().catch(error=>{
-  document.querySelector("main").innerHTML="<h1>Não foi possível abrir o guia</h1><p>"+String(error.message)+"</p><p>Atualize a página ou tente outro navegador.</p>";
+const slides=[...document.querySelectorAll('.slide')];
+const tocList=document.getElementById('tocList');
+const drawer=document.getElementById('drawer');
+const backdrop=document.getElementById('drawerBackdrop');
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+let idx=0;
+
+function slideTitle(s,k){
+  const explicit=s.dataset.title;
+  if(explicit)return explicit;
+  const heading=s.querySelector('h2')?.textContent?.trim();
+  const kicker=s.querySelector('.kicker')?.textContent?.trim();
+  if(heading)return heading;
+  if(kicker)return kicker.replace(/^\d+\s*[•·—-]\s*/,'');
+  return k===0?'Capa e princípios':`Slide ${k+1}`;
+}
+slides.forEach((s,k)=>{
+  s.dataset.title=slideTitle(s,k);
+  const btn=document.createElement('button');
+  btn.className='toc-btn';
+  btn.innerHTML=`<span class="toc-num">${String(k+1).padStart(2,'0')}</span><span></span>`;
+  btn.querySelector('span:last-child').textContent=s.dataset.title;
+  btn.addEventListener('click',()=>{show(k);closeDrawer();});
+  tocList.appendChild(btn);
 });
+
+function updateDetailsButton(){
+  const dets=[...slides[idx].querySelectorAll('details')];
+  const allOpen=dets.length>0&&dets.every(d=>d.open);
+  document.getElementById('toggleDetails').textContent=allOpen?'Recolher tudo':'Expandir tudo';
+}
+slides.forEach((slide)=>{
+  // O evento "toggle" não propaga normalmente; capture=true permite observar
+  // alterações feitas pelo usuário nos detalhes do slide ativo.
+  slide.addEventListener('toggle',e=>{
+    if(e.target.matches('details')&&slide===slides[idx]) updateDetailsButton();
+  },true);
+});
+
+function show(n){
+  idx=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>{
+    s.classList.toggle('active',k===idx);
+    if(k===idx)s.scrollTop=0;
+  });
+  [...tocList.children].forEach((b,k)=>b.classList.toggle('active',k===idx));
+  document.getElementById('count').textContent=`${idx+1} / ${slides.length}`;
+  document.getElementById('progress').style.width=`${(idx+1)/slides.length*100}%`;
+  updateDetailsButton();
+}
+function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');}
+function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open');}
+document.getElementById('openToc').onclick=openDrawer;
+document.getElementById('closeToc').onclick=closeDrawer;
+backdrop.onclick=closeDrawer;
+document.getElementById('prev').onclick=()=>show(idx-1);
+document.getElementById('next').onclick=()=>show(idx+1);
+document.getElementById('print').onclick=()=>window.print();
+
+document.getElementById('toggleDetails').onclick=()=>{
+  const dets=[...slides[idx].querySelectorAll('details')];
+  if(!dets.length)return;
+  const target=!dets.every(d=>d.open);
+  dets.forEach(d=>d.open=target);
+  updateDetailsButton();
+};
+
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLocaleLowerCase('pt-BR');
+  if(q.length<2){searchResults.classList.remove('open');searchResults.innerHTML='';return;}
+  const hits=[];
+  slides.forEach((s,k)=>{
+    const text=s.innerText.replace(/\s+/g,' ');
+    const lower=text.toLocaleLowerCase('pt-BR');
+    const pos=lower.indexOf(q);
+    if(pos!==-1){
+      const snippet=text.slice(Math.max(0,pos-55),Math.min(text.length,pos+115));
+      hits.push({k,title:s.dataset.title,snippet});
+    }
+  });
+  searchResults.innerHTML=hits.length
+    ?hits.slice(0,10).map(h=>`<button class="search-item" data-slide="${h.k}"><b>${String(h.k+1).padStart(2,'0')} • ${h.title}</b>${h.snippet}</button>`).join('')
+    :'<div style="padding:10px;font-size:.84rem;color:var(--muted)">Nenhum resultado encontrado.</div>';
+  searchResults.classList.add('open');
+});
+searchResults.addEventListener('click',e=>{
+  const btn=e.target.closest('.search-item');if(!btn)return;
+  show(Number(btn.dataset.slide));searchResults.classList.remove('open');searchInput.value='';
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.search-wrap'))searchResults.classList.remove('open');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDrawer();searchResults.classList.remove('open');return;}
+  if(document.activeElement===searchInput)return;
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(idx+1);}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(idx-1);}
+});
+let touchX=null;
+document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(touchX===null)return;
+  const dx=e.changedTouches[0].screenX-touchX;
+  if(Math.abs(dx)>90)show(dx<0?idx+1:idx-1);
+  touchX=null;
+},{passive:true});
+show(0);
 </script>
-</body>
-</html>
+</body></html>
