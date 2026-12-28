@@ -5,7 +5,7 @@ Guia familiar interativo para acompanhar o desenvolvimento da criança, organiza
 ## Acessos
 
 - **[Abrir o guia interativo](./index.html)** — versão HTML navegável, com índice, busca e 18 etapas.
-- **[Baixar o PDF](./documentos/plano-familiar-desenvolvimento-0-a-18-anos.pdf)** — versão para leitura e impressão.
+- **PDF para leitura e impressão:** será disponibilizado em `documentos/plano-familiar-desenvolvimento-0-a-18-anos.pdf` após a inclusão do arquivo nessa pasta.
 
 ## Princípio orientador
 
@@ -17,6 +17,8 @@ As idades são faixas de planejamento, não metas rígidas. O guia não substitu
 
 Orientações de saúde, calendário vacinal e recomendações oficiais podem mudar. Consulte as fontes oficiais e a equipe de saúde antes de decisões clínicas.
 
-## Uso
+## Estrutura
 
-Material disponibilizado para consulta e uso familiar. Verifique as condições das fontes externas citadas no próprio guia antes de redistribuir conteúdos de terceiros.
+- `index.html`: página de entrada do guia.
+- `assets/source-01.b64` a `assets/source-07.b64`: conteúdo original compactado para reconstrução do HTML interativo.
+- `documentos/`: arquivos de leitura e impressão.
